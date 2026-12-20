@@ -1,0 +1,4267 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tour Virtuale — ITAS-ITC "Corigliano-Rossano"</title>
+  <style>
+    /* ========================================================================
+       VARIABILI CROMATICHE & DESIGN SYSTEM ISTITUZIONALE (DESIGNERS ITALIA)
+       Coerente con https://www.itasitcrossano.edu.it/
+       ======================================================================== */
+    :root {
+      --navy-950: #00264d;
+      --navy-900: #003366;
+      --navy-800: #004080;
+      --navy-700: #0059b3;
+      --teal-600: #0066cc;
+      --teal-500: #0073e6;
+      --teal-400: #3399ff;
+      --indigo-600: #1d4e89;
+      --indigo-500: #2b6cb0;
+      --amber-500: #d97706;
+      --amber-400: #f59e0b;
+      --rose-600: #cc334d;
+      --emerald-600: #008055;
+      --slate-50: #f8fafc;
+      --slate-100: #f2f7fc;
+      --slate-200: #dce6f1;
+      --slate-300: #c5d4e6;
+      --slate-600: #455b71;
+      --slate-700: #2f3f50;
+      --slate-800: #1a2530;
+      --text-main: #17324d;
+      --text-muted: #455b71;
+      --border-light: #d8e2ee;
+      --shadow-sm: 0 2px 8px rgba(0, 51, 102, 0.08);
+      --shadow-md: 0 8px 22px rgba(0, 51, 102, 0.12);
+      --shadow-lg: 0 16px 36px rgba(0, 38, 77, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: "Titillium Web", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--slate-100);
+      color: var(--text-main);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Pulsanti grandi e facili da selezionare su LIM / Touchscreen */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-teal {
+      background: var(--teal-600);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 102, 204, 0.24);
+    }
+
+    .btn-teal:hover {
+      background: var(--navy-800);
+      box-shadow: 0 6px 16px rgba(0, 64, 128, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-indigo {
+      background: var(--indigo-600);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 137, 0.24);
+    }
+
+    .btn-indigo:hover {
+      background: var(--navy-900);
+      box-shadow: 0 6px 16px rgba(0, 51, 102, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-amber {
+      background: #ffffff;
+      color: var(--navy-800);
+      border-color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-amber:hover {
+      background: #e6f0fa;
+      transform: translateY(-1px);
+    }
+
+    .btn-navy {
+      background: var(--navy-900);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-800);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy-900);
+      border-color: var(--slate-300);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--teal-600);
+      background: #e6f2ff;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    /* ========================================================================
+       1. HOME PAGE ISTITUZIONALE (DESIGNERS ITALIA — ITAS-ITC ROSSANO)
+       ======================================================================== */
+    #home-screen {
+      min-height: 100vh;
+      background: var(--slate-100);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mim-slim-bar {
+      background: var(--navy-800);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .mim-slim-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .site-brand-header {
+      background: var(--teal-600);
+      color: #ffffff;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .home-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .home-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .school-brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .school-crest {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .school-brand-title {
+      font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .school-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e6f2ff;
+      margin-top: 4px;
+    }
+
+    .home-hero {
+      text-align: center;
+      max-width: 900px;
+      margin: 34px auto 28px;
+      padding: 0 20px;
+    }
+
+    .home-hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--navy-900);
+      margin-bottom: 12px;
+    }
+
+    .home-hero h1 span {
+      color: var(--teal-600);
+    }
+
+    .home-hero p {
+      font-size: clamp(1rem, 1.6vw, 1.12rem);
+      color: #334e68;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .campuses-wrapper {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px 44px;
+      flex: 1;
+    }
+
+    .campuses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .campus-card {
+      background: #ffffff;
+      color: var(--text-main);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-light);
+      border-top: 5px solid var(--teal-600);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .campus-card.itas-card {
+      border-top-color: var(--indigo-600);
+    }
+
+    .campus-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .campus-card.itc-card:hover {
+      border-top-color: var(--navy-800);
+    }
+
+    .campus-card.itas-card:hover {
+      border-top-color: var(--navy-900);
+    }
+
+    .campus-photo-wrap {
+      position: relative;
+      height: 245px;
+      background: var(--navy-900);
+      overflow: hidden;
+    }
+
+    .campus-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .campus-card:hover .campus-photo-wrap img {
+      transform: scale(1.04);
+    }
+
+    .campus-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 38, 77, 0.08) 35%, rgba(0, 38, 77, 0.86) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 16px 20px;
+      gap: 10px;
+    }
+
+    .campus-photo-caption {
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .campus-zoom-btn {
+      background: #ffffff;
+      color: var(--navy-900);
+      border: 1px solid var(--slate-300);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .campus-zoom-btn:hover {
+      background: #e6f2ff;
+    }
+
+    .campus-card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .campus-tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .campus-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .itc-card .campus-pill {
+      background: #e6f2ff;
+      color: var(--navy-800);
+    }
+
+    .itas-card .campus-pill {
+      background: #e8eef5;
+      color: var(--navy-900);
+    }
+
+    .campus-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .campus-address {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #334e68;
+      margin-bottom: 16px;
+    }
+
+    .tracks-heading {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--navy-800);
+      margin-bottom: 10px;
+    }
+
+    .tracks-circular-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .track-circle-card {
+      background: #f8fbff;
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .track-circle-card:hover {
+      background: #e6f2ff;
+      border-color: var(--teal-600);
+      transform: translateY(-2px);
+    }
+
+    .itas-card .track-circle-card:hover {
+      background: #edf2f7;
+      border-color: var(--indigo-600);
+    }
+
+    .track-circle-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--teal-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 3px 8px rgba(0, 102, 204, 0.14);
+      flex-shrink: 0;
+    }
+
+    .itas-card .track-circle-badge {
+      background: #ffffff;
+      border-color: var(--indigo-600);
+      box-shadow: 0 3px 8px rgba(29, 78, 137, 0.14);
+    }
+
+    .track-circle-code {
+      background: var(--navy-800);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .track-circle-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.3;
+    }
+
+    .music-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .music-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .music-pill-btn.playing {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: var(--navy-800);
+    }
+
+    .site-footer {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 24px 20px;
+      border-top: 4px solid var(--teal-600);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .site-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .site-footer a {
+      color: #99ccff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========================================================================
+       2. SCHERMATA MAPPA INTERATTIVA AD ICONE & LOGHI PERSONALIZZABILI
+       ======================================================================== */
+    #app-screen {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+      background: var(--slate-100);
+      color: var(--text-main);
+    }
+
+    .app-navbar {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 4px solid var(--teal-600);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .navbar-campus-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 4px 12px 4px 4px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .navbar-campus-chip img {
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: var(--navy-800);
+    }
+
+    .campus-switch-group {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .campus-switch-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: #e6f2ff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .campus-switch-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .campus-switch-btn.active {
+      background: #ffffff;
+      color: var(--navy-900);
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .tracks-filter-bar {
+      background: #ffffff;
+      border-bottom: 1.5px solid var(--border-light);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--slate-300);
+      background: #f8fbff;
+      color: var(--navy-900);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--teal-600);
+      background: #e6f2ff;
+    }
+
+    .filter-pill.active {
+      background: var(--teal-600);
+      border-color: var(--teal-600);
+      color: #ffffff;
+    }
+
+    .editor-banner {
+      display: none;
+      background: #fffbeb;
+      border-bottom: 2px solid var(--amber-400);
+      color: #78350f;
+      padding: 12px 20px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .editor-banner.active {
+      display: flex;
+    }
+
+    .workspace {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .map-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-light);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-toolbar {
+      background: #f8fbff;
+      border-bottom: 1.5px solid var(--border-light);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .legend-inline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-800);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .icon-map-stage {
+      position: relative;
+      width: 100%;
+      height: 580px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .icon-map-stage.editor-cursor {
+      cursor: crosshair;
+    }
+
+    .icon-map-stage.itc-theme {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(0, 102, 204, 0.09), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(0, 64, 128, 0.07), transparent 45%),
+        linear-gradient(145deg, #f4f8fc 0%, #e8f1fa 100%);
+    }
+
+    .icon-map-stage.itas-theme {
+      background:
+        radial-gradient(circle at 25% 20%, rgba(29, 78, 137, 0.09), transparent 45%),
+        radial-gradient(circle at 78% 78%, rgba(0, 51, 102, 0.07), transparent 45%),
+        linear-gradient(145deg, #f2f6fa 0%, #e6eef6 100%);
+    }
+
+    #map-backdrop-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #map-pins-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: transform 0.18s ease, opacity 0.2s ease;
+    }
+
+    .map-pin:hover {
+      transform: translate(-50%, -50%) scale(1.07);
+      z-index: 15;
+    }
+
+    .map-pin.dimmed {
+      opacity: 0.28;
+    }
+
+    .pin-circle-wrap {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-pulse-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      opacity: 0.22;
+      animation: pinPulse 2.4s infinite ease-out;
+    }
+
+    @keyframes pinPulse {
+      0% { transform: scale(0.92); opacity: 0.35; }
+      70% { transform: scale(1.26); opacity: 0; }
+      100% { transform: scale(1.26); opacity: 0; }
+    }
+
+    .pin-avatar {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--teal-600);
+      box-shadow: 0 6px 16px rgba(0, 38, 77, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      color: var(--navy-900);
+      overflow: hidden;
+    }
+
+    .pin-custom-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pin-media-pill {
+      position: absolute;
+      bottom: -6px;
+      background: var(--navy-900);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1.5px solid #ffffff;
+      letter-spacing: 0.4px;
+    }
+
+    .pin-custom-dot {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--emerald-600);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+    }
+
+    .pin-label-card {
+      margin-top: 8px;
+      background: #ffffff;
+      color: var(--navy-900);
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-align: center;
+      max-width: 175px;
+      line-height: 1.25;
+      box-shadow: 0 4px 12px rgba(0, 38, 77, 0.14);
+    }
+
+    .pin-subtrack {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--teal-600);
+      margin-top: 2px;
+    }
+
+    .sidebar-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-light);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 640px;
+    }
+
+    .sidebar-header {
+      background: var(--navy-800);
+      color: #ffffff;
+      padding: 14px 18px;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .spot-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .spot-item {
+      width: 100%;
+      background: #f8fbff;
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.16s ease;
+    }
+
+    .spot-item:hover {
+      background: #e6f2ff;
+      border-color: var(--teal-600);
+      transform: translateX(2px);
+    }
+
+    .spot-item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid var(--teal-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    /* ========================================================================
+       3. FINESTRE MODALI, PLAYER VIDEO & FORM EDITOR
+       ======================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 26, 51, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      color: var(--text-main);
+      width: 100%;
+      max-width: 1040px;
+      max-height: 92vh;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1.5px solid var(--slate-300);
+    }
+
+    .modal-header {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 3px solid var(--teal-600);
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .modal-footer {
+      background: #f8fbff;
+      border-top: 1.5px solid var(--border-light);
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .video-section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e6f2ff;
+      color: var(--navy-800);
+      border: 1.5px solid #b3d7ff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .spot-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .media-stage {
+      background: #0a192f;
+      color: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--navy-800);
+    }
+
+    .media-stage-header {
+      background: var(--navy-950);
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .real-media-box {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      padding: 8px;
+    }
+
+    .real-media-box video,
+    .youtube-embed {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 8px;
+      background: #000000;
+    }
+
+    .media-canvas-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #071122;
+    }
+
+    #media-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .player-controls {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal-400);
+    }
+
+    .info-panel h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+    }
+
+    .info-panel p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #2f3f50;
+      margin-bottom: 16px;
+    }
+
+    .specs-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .specs-list li {
+      background: #f8fbff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--slate-300);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.16);
+    }
+
+    .icon-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .icon-choice-btn {
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--slate-300);
+      background: #ffffff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-choice-btn.selected {
+      border-color: var(--teal-600);
+      background: #e6f2ff;
+      transform: scale(1.06);
+    }
+
+    .color-picker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .color-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-swatch.selected {
+      border-color: var(--navy-950);
+      transform: scale(1.12);
+    }
+
+    .upload-section-box {
+      background: #f2f7fc;
+      border: 2px dashed var(--teal-600);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .upload-slot-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .upload-slot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--navy-900);
+    }
+
+    .upload-status-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .upload-status-text.loaded {
+      color: var(--emerald-600);
+      font-weight: 800;
+    }
+
+    #toast-box {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy-950);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.24s ease;
+    }
+
+    #toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .campuses-grid,
+      .workspace,
+      .spot-detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .icon-map-stage {
+        height: 480px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid,
+      .tracks-circular-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .icon-picker-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       1. HOME PAGE ISTITUZIONALE (ITAS-ITC "CORIGLIANO-ROSSANO")
+       ======================================================================== -->
+  <section id="home-screen">
+    <!-- Barra superiore istituzionale (MIM) -->
+    <div class="mim-slim-bar">
+      <div class="mim-slim-inner">
+        <span>Ministero dell'Istruzione e del Merito</span>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button type="button" id="btn-music-home" class="music-pill-btn" onclick="toggleAmbientMusic()" title="Attiva o metti in pausa la musica di atmosfera MP3">
+            🔇 Musica OFF
+          </button>
+          <button class="btn btn-outline" style="min-height:38px; padding:6px 14px; font-size:0.85rem;" onclick="openGuideModal()">
+            ℹ️ Guida
+          </button>
+          <button id="btn-area-riservata" class="btn btn-amber" style="min-height:38px; padding:6px 14px; font-size:0.85rem;" onclick="openReservedArea()">
+            🔒 Area Riservata
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Blu Italia con nome e codice meccanografico -->
+    <div class="site-brand-header">
+      <div class="home-container">
+        <div class="home-topbar">
+          <div class="school-brand-lockup">
+            <div class="school-crest" aria-hidden="true">🏛️</div>
+            <div>
+              <div class="school-brand-title">Istituto di Istruzione Superiore ITAS-ITC Rossano (CS)</div>
+              <div id="home-brand-badge" class="school-brand-badge">
+                TOUR VIRTUALE INTERATTIVO • CSIS04600Q • OFFLINE / LIM
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="home-hero">
+      <h1 id="home-hero-title">Tour Virtuale <span>ITAS-ITC "Corigliano-Rossano"</span></h1>
+      <p id="home-hero-subtitle">
+        Scegli una delle due sedi dell'Istituto o seleziona direttamente l'indirizzo di studio per esplorare la mappa interattiva e guardare i video degli spazi didattici e dei laboratori.
+      </p>
+    </header>
+
+    <div class="campuses-wrapper">
+      <div class="campuses-grid">
+        <!-- 1ª SEDE: ITC - VIA NAZIONALE -->
+        <article class="campus-card itc-card">
+          <div class="campus-photo-wrap">
+            <img id="home-img-itc" src="ITC.jpg" alt="1ª Sede ITC — Via Nazionale" onerror="handleCampusImgError(this, 'itc')">
+            <div class="campus-photo-overlay">
+              <span class="campus-photo-caption">1ª Sede • ITC — Via Nazionale</span>
+              <button type="button" class="campus-zoom-btn" onclick="openCampusPhotoLightbox('itc')">🔍 Ingrandisci</button>
+            </div>
+          </div>
+          <div class="campus-card-body">
+            <div class="campus-tag-row">
+              <span class="campus-pill">1ª SEDE — ITC</span>
+              <span style="font-size:0.84rem; font-weight:800; color:var(--text-muted);">
+                <strong id="home-count-itc">5</strong> punti mappa
+              </span>
+            </div>
+            <h2 id="home-title-itc" class="campus-title">Sede ITC — Via Nazionale</h2>
+            <p id="home-address-itc" class="campus-address">📍 Via Nazionale — Corigliano-Rossano (CS)</p>
+
+            <div class="tracks-heading">Indirizzi di Studio — Sede ITC</div>
+            <div class="tracks-circular-grid" id="home-track-list-itc"></div>
+
+            <button class="btn btn-teal" style="width:100%;" onclick="startCampusTour('itc', 'ALL')">
+              🗺️ ENTRA NELLA MAPPA — SEDE ITC
+            </button>
+          </div>
+        </article>
+
+        <!-- 2ª SEDE: ITAS - VIA UGO GIGLI -->
+        <article class="campus-card itas-card">
+          <div class="campus-photo-wrap">
+            <img id="home-img-itas" src="ITAS.jpg" alt="2ª Sede ITAS — Via Ugo Gigli" onerror="handleCampusImgError(this, 'itas')">
+            <div class="campus-photo-overlay">
+              <span class="campus-photo-caption">2ª Sede • ITAS — Via Ugo Gigli</span>
+              <button type="button" class="campus-zoom-btn" onclick="openCampusPhotoLightbox('itas')">🔍 Ingrandisci</button>
+            </div>
+          </div>
+          <div class="campus-card-body">
+            <div class="campus-tag-row">
+              <span class="campus-pill">2ª SEDE — ITAS</span>
+              <span style="font-size:0.84rem; font-weight:800; color:var(--text-muted);">
+                <strong id="home-count-itas">5</strong> punti mappa
+              </span>
+            </div>
+            <h2 id="home-title-itas" class="campus-title">Sede ITAS — Via Ugo Gigli</h2>
+            <p id="home-address-itas" class="campus-address">📍 Via Ugo Gigli — Corigliano-Rossano (CS)</p>
+
+            <div class="tracks-heading">Indirizzi di Studio — Sede ITAS</div>
+            <div class="tracks-circular-grid" id="home-track-list-itas"></div>
+
+            <button class="btn btn-indigo" style="width:100%;" onclick="startCampusTour('itas', 'ALL')">
+              🗺️ ENTRA NELLA MAPPA — SEDE ITAS
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>
+          <strong>Istituto di Istruzione Superiore ITAS-ITC Rossano (CS)</strong><br>
+          Via Nazionale 145, 87064 Corigliano-Rossano (CS) • C.M.: <strong>CSIS04600Q</strong> • C.F.: <strong>97022350785</strong>
+        </div>
+        <div>
+          Tel.: 0983 511227 • <a href="mailto:csis04600q@istruzione.it">csis04600q@istruzione.it</a><br>
+          <a href="https://www.itasitcrossano.edu.it/" target="_blank" rel="noopener noreferrer">Vai al sito ufficiale dell'Istituto ↗</a>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ========================================================================
+       2. SCHERMATA MAPPA INTERATTIVA AD ICONE & LOGHI
+       ======================================================================== -->
+  <section id="app-screen">
+    <header class="app-navbar">
+      <div class="nav-left">
+        <button class="btn btn-teal" style="min-height:46px; padding:9px 16px;" onclick="goHome()">
+          🏠 HOME PAGE
+        </button>
+
+        <div class="navbar-campus-chip" onclick="openCampusPhotoLightbox(currentCampus)" title="Ingrandisci foto sede">
+          <img id="navbar-campus-img" src="ITC.jpg" alt="Sede attiva" onerror="handleCampusImgError(this, currentCampus)">
+          <span id="navbar-campus-label">Plesso ITC</span>
+        </div>
+
+        <div class="campus-switch-group" role="tablist" aria-label="Seleziona Sede">
+          <button class="campus-switch-btn active" data-campus="itc" onclick="switchCampus('itc')">
+            1ª Sede ITC (Via Nazionale)
+          </button>
+          <button class="campus-switch-btn" data-campus="itas" onclick="switchCampus('itas')">
+            2ª Sede ITAS (Via Ugo Gigli)
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button type="button" id="btn-music-app" class="music-pill-btn" onclick="toggleAmbientMusic()" title="Attiva o metti in pausa la musica di atmosfera MP3">
+          🔇 Musica OFF
+        </button>
+        <button id="btn-toggle-editor" class="btn btn-amber" style="display:none; min-height:46px; padding:9px 16px;" onclick="toggleEditorMode()">
+          🎨 MODIFICA MAPPA &amp; ICONE: OFF
+        </button>
+        <button id="btn-nav-reserved" class="btn btn-outline" style="min-height:46px; padding:9px 16px;" onclick="openReservedArea()">
+          🔒 AREA RISERVATA
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra Filtri Indirizzi di Studio -->
+    <div class="tracks-filter-bar">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span id="active-campus-subtitle" style="font-weight:800; color:var(--navy-900); font-size:0.95rem;">
+          📍 1ª Sede ITC — Via Nazionale, Corigliano-Rossano
+        </span>
+      </div>
+      <div id="tracks-filter-pills" class="filter-pills"></div>
+    </div>
+
+    <!-- Banner Modalità Editor (Visibile solo quando Autenticato e Attivo) -->
+    <div id="editor-banner" class="editor-banner">
+      <div>
+        <strong>🛠️ MODALITÀ EDITOR ATTIVA:</strong> Clicca sulla mappa per aggiungere un punto, trascina le icone oppure salva/importa direttamente la <strong>Cartella LIM</strong>.
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-teal" style="min-height:40px; padding:6px 12px; font-size:0.84rem;" onclick="exportFullLimPackage()" title="Scegli una cartella su PC/USB per salvare al suo interno il JSON e tutti i file video, loghi e foto">
+          📂 Esporta in Cartella LIM
+        </button>
+        <button type="button" class="btn btn-outline" style="min-height:40px; padding:6px 12px; font-size:0.84rem;" onclick="exportMapJson()">
+          💾 Solo JSON
+        </button>
+        <button type="button" class="btn btn-indigo" style="min-height:40px; padding:6px 12px; font-size:0.84rem;" onclick="triggerImportFolder()" title="Seleziona la cartella della LIM contenente il file JSON e tutti i video, immagini e loghi">
+          📁 Importa Cartella LIM
+        </button>
+        <button type="button" class="btn btn-outline" style="min-height:40px; padding:6px 12px; font-size:0.84rem;" onclick="triggerImportJson()">
+          📄 Solo JSON
+        </button>
+        <input type="file" id="import-json-input" accept="application/json,.json" style="display:none;" onchange="handleImportJson(event)">
+        <input type="file" id="import-folder-input" webkitdirectory directory multiple style="display:none;" onchange="handleImportFolder(event)">
+      </div>
+    </div>
+
+    <!-- Area Principale Mappa + Elenco Laterale -->
+    <main class="workspace">
+      <div class="map-card">
+        <div class="map-toolbar">
+          <strong id="map-board-title" style="color:var(--navy-900); font-size:1rem;">
+            Mappa Interattiva — Sede ITC (Via Nazionale)
+          </strong>
+          <div class="legend-inline">
+            <span><i class="legend-dot" style="background:#059669;"></i>🎬 Video Tour Aula / Laboratorio</span>
+          </div>
+        </div>
+
+        <div id="icon-map-stage" class="icon-map-stage itc-theme" onclick="handleStageClick(event)">
+          <svg id="map-backdrop-svg" viewBox="0 0 1000 620" preserveAspectRatio="none"></svg>
+          <div id="map-pins-layer"></div>
+        </div>
+      </div>
+
+      <!-- Elenco Laterale Rapido dei Punti Sensibili -->
+      <aside class="sidebar-card">
+        <div class="sidebar-header">
+          <span>📍 Aule e Laboratori</span>
+          <span id="sidebar-count-badge" style="background:rgba(255,255,255,0.18); padding:3px 10px; border-radius:999px; font-size:0.85rem;">0</span>
+        </div>
+        <div class="spot-list" id="sidebar-spot-list"></div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ========================================================================
+       3. MODALE SCHEDA VIDEO PUNTO SENSIBILE (SOLO VIDEO)
+       ======================================================================== -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="closeModalOnBackdrop(event, 'detail-modal')">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div id="detail-icon-box" style="width:52px; height:52px; border-radius:14px; background:#ffffff; color:#0f172a; display:flex; align-items:center; justify-content:center; font-size:1.7rem; overflow:hidden; flex-shrink:0;">🏫</div>
+          <div>
+            <div id="detail-track-badge" style="font-size:0.78rem; font-weight:800; color:#5eead4; text-transform:uppercase; letter-spacing:0.6px;">INDIRIZZO</div>
+            <h2 id="detail-title" style="font-size:1.35rem; font-weight:900;">Titolo Punto</h2>
+          </div>
+        </div>
+        <button class="btn btn-outline" style="min-height:46px; padding:10px 16px;" onclick="closeDetailModal()">✖ CHIUDI</button>
+      </div>
+
+      <div class="modal-body">
+        <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div id="video-status-pill" class="video-section-badge">
+            🎬 Video Tour Aula / Laboratorio
+          </div>
+          <button type="button" id="btn-detail-edit-spot" class="btn btn-amber" style="display:none; min-height:42px; padding:8px 14px; font-size:0.88rem;" onclick="editCurrentDetailSpot()">
+            ✏️ Modifica Punto &amp; Video
+          </button>
+        </div>
+
+        <div class="spot-detail-grid">
+          <div class="media-stage">
+            <div class="media-stage-header">
+              <span id="media-stage-label">Riproduzione Video Tour</span>
+              <span id="media-source-badge" style="background:var(--teal-600); color:#fff; padding:3px 10px; border-radius:999px; font-size:0.75rem;">
+                VIDEO TOUR
+              </span>
+            </div>
+
+            <div id="real-media-box" class="real-media-box"></div>
+
+            <div id="simulated-canvas-box" class="media-canvas-wrap">
+              <canvas id="media-canvas" width="640" height="360"></canvas>
+            </div>
+
+            <div id="simulated-player-controls" class="player-controls">
+              <button id="btn-play-pause" class="btn btn-teal" style="min-height:42px; padding:8px 14px; font-size:0.86rem;" onclick="toggleSimulatedPlayback()">
+                ▶ AVVIA VIDEO
+              </button>
+              <div class="progress-bar-wrap" onclick="seekSimulatedPlayback(event)">
+                <div id="player-progress-fill" class="progress-bar-fill"></div>
+              </div>
+              <span id="player-time-label" style="font-size:0.82rem; font-weight:800; min-width:54px; text-align:right;">00:00</span>
+            </div>
+          </div>
+
+          <div class="info-panel">
+            <h3>Descrizione Spazio Didattico</h3>
+            <p id="detail-description"></p>
+
+            <h3>Caratteristiche e Indirizzo</h3>
+            <ul id="detail-specs" class="specs-list"></ul>
+
+            <div style="background:var(--slate-50); border:1.5px solid var(--border-light); border-radius:14px; padding:12px;">
+              <label style="display:block; font-size:0.78rem; font-weight:800; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase;">
+                Link di Ancoraggio Diretto
+              </label>
+              <div style="display:flex; gap:8px;">
+                <input id="detail-anchor-url" type="text" readonly class="form-control" style="padding:8px 10px; font-size:0.84rem; background:#fff;">
+                <button class="btn btn-outline" style="min-height:40px; padding:8px 12px; font-size:0.84rem;" onclick="copySpotAnchorLink()">📋</button>
+              </div>
+            </div>
+
+            <div id="detail-external-link-wrap" style="margin-top:12px; display:none;">
+              <a id="detail-external-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-indigo" style="width:100%;">
+                🔗 Apri Risorsa / Link Collegato
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeDetailModal()">⬅ Torna alla Mappa</button>
+        <button class="btn btn-teal" onclick="closeDetailModal()">✅ Chiudi Scheda Video</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       4. MODALE EDITOR PUNTO SENSIBILE (ICONA / LOGO + YOUTUBE + UPLOAD VIDEO)
+       ======================================================================== -->
+  <div id="editor-modal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="closeModalOnBackdrop(event, 'editor-modal')">
+    <form id="spot-form" class="modal-dialog" style="max-width:860px;" onsubmit="saveSpotForm(event)">
+      <div class="modal-header">
+        <h2 id="editor-modal-title" style="font-size:1.25rem; font-weight:900;">✏️ Modifica Punto sulla Mappa</h2>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-teal" style="min-height:42px; padding:8px 16px; font-size:0.9rem; border:1.5px solid #ffffff;">
+            💾 SALVA TUTTO
+          </button>
+          <button type="button" class="btn btn-outline" style="min-height:42px; padding:8px 14px;" onclick="closeEditorModal()">✖ ANNULLA</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+          <input type="hidden" id="edit-spot-id">
+          <input type="hidden" id="edit-spot-x">
+          <input type="hidden" id="edit-spot-y">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="edit-spot-title">Nome Aula / Laboratorio *</label>
+              <input type="text" id="edit-spot-title" class="form-control" required placeholder="Es. Laboratorio Informatica SIA">
+            </div>
+
+            <div class="form-group">
+              <label for="edit-spot-track">Indirizzo di Studio Associato</label>
+              <select id="edit-spot-track" class="form-control"></select>
+            </div>
+
+            <div class="form-group full">
+              <label for="edit-spot-link">Link Video YouTube / Link Esterno</label>
+              <input type="text" id="edit-spot-link" class="form-control" oninput="updateYouTubeLinkPreview()" placeholder="Es. https://www.youtube.com/watch?v=... oppure https://youtu.be/...">
+              <div id="edit-yt-preview-status" style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">
+                Incolla un link YouTube: verrà riconosciuto e salvato insieme a descrizioni e icone.
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label for="edit-spot-desc">Descrizione *</label>
+              <textarea id="edit-spot-desc" class="form-control" rows="3" required placeholder="Descrivi l'aula, il laboratorio o l'indirizzo di studio..."></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label for="edit-spot-specs">Specifiche / Voci Elenco (una voce per riga, es. "Dotazione: PC e LIM")</label>
+              <textarea id="edit-spot-specs" class="form-control" rows="3" placeholder="Sede: 1ª Sede ITC — Via Nazionale&#10;Dotazione: 28 PC e LIM 75&quot;&#10;Competenze: Programmazione e Reti"></textarea>
+            </div>
+
+            <!-- SEZIONE ICONA, COLORE E LOGO PERSONALIZZATO -->
+            <div class="form-group full">
+              <div style="background:#f8fafc; border:1.5px solid var(--border-light); border-radius:14px; padding:14px;">
+                <label style="display:block; margin-bottom:10px;">🎨 Icona, Colore e Logo Personalizzato</label>
+
+                <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:12px;">
+                  <div id="edit-custom-logo-preview" style="width:64px; height:64px; border-radius:16px; border:3px solid var(--teal-600); background:#fff; display:flex; align-items:center; justify-content:center; font-size:2rem; overflow:hidden; flex-shrink:0;">🏫</div>
+                  <div style="flex:1; min-width:200px;">
+                    <div id="edit-custom-logo-status" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:8px;">Nessun logo caricato (usa icona selezionata sotto)</div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                      <label class="btn btn-outline" style="min-height:38px; padding:6px 12px; font-size:0.84rem; cursor:pointer;">
+                        🖼️ Carica Logo/Immagine
+                        <input type="file" id="file-input-custom-logo" accept="image/*" style="display:none;" onchange="handleCustomIconLogoUpload(event)">
+                      </label>
+                      <button type="button" id="btn-remove-custom-logo" class="btn btn-danger" style="display:none; min-height:38px; padding:6px 12px; font-size:0.84rem;" onclick="removeCustomIconLogo()">
+                        🗑️ Rimuovi Logo
+                      </button>
+                      <button type="submit" id="btn-quick-save-logo" class="btn btn-teal" style="display:none; min-height:38px; padding:6px 12px; font-size:0.84rem;">
+                        💾 Applica Subito
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="margin-bottom:10px;">
+                  <div style="font-size:0.8rem; font-weight:800; color:var(--text-muted); margin-bottom:6px;">Colore bordo e alone:</div>
+                  <div id="edit-color-picker" class="color-picker-row"></div>
+                </div>
+
+                <div>
+                  <div style="font-size:0.8rem; font-weight:800; color:var(--text-muted); margin-bottom:4px;">Oppure scegli un'icona:</div>
+                  <div id="edit-icon-picker" class="icon-picker-grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <div class="upload-section-box">
+                <div style="font-weight:900; color:var(--navy-900); font-size:1rem; margin-bottom:4px;">
+                  🎬 Caricamento File Video Locale (Offline / LIM — Opzionale)
+                </div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">
+                  Usa questa opzione solo se vuoi caricare un file video (.mp4, .webm, .ogg) direttamente dal PC invece di usare il link YouTube sopra.
+                </div>
+
+                <div class="upload-slot-card" style="margin-top:0;">
+                  <div class="upload-slot-header">
+                    <span>🎬 Video Aula / Laboratorio (MP4 / WebM)</span>
+                    <button type="button" class="btn btn-danger" style="min-height:32px; padding:4px 10px; font-size:0.78rem;" onclick="clearUploadedVideo()">Rimuovi</button>
+                  </div>
+                  <div id="status-upload-MP4" class="upload-status-text">Nessun video caricato</div>
+                  <label class="btn btn-outline" style="min-height:42px; padding:8px 12px; font-size:0.86rem; cursor:pointer;">
+                    📁 Scegli File Video dal PC
+                    <input type="file" id="file-input-MP4" accept="video/mp4,video/webm,video/ogg,video/*" style="display:none;" onchange="handleVideoFileUpload(event)">
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-delete-spot" class="btn btn-danger" style="display:none;" onclick="deleteCurrentEditingSpot()">
+          🗑️ Elimina Punto
+        </button>
+        <div style="display:flex; gap:10px; margin-left:auto;">
+          <button type="button" class="btn btn-outline" onclick="closeEditorModal()">Annulla</button>
+          <button type="submit" class="btn btn-teal">💾 SALVA TUTTE LE MODIFICHE</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- ========================================================================
+       5. MODALE ACCESSO AREA RISERVATA + RECUPERO CREDENZIALI + PANNELLO
+       ======================================================================== -->
+  <div id="reserved-modal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="closeModalOnBackdrop(event, 'reserved-modal')">
+    <div class="modal-dialog" style="max-width:540px;">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:0.78rem; color:#fde68a; font-weight:800; text-transform:uppercase;">Gestione Docenti &amp; Animatore Digitale</div>
+          <h2 style="font-size:1.3rem; font-weight:900;">🔐 Area Riservata</h2>
+        </div>
+        <button type="button" class="btn btn-outline" style="min-height:44px; padding:8px 14px;" onclick="closeReservedModal()">✖ CHIUDI</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- VISTA 1: LOGIN -->
+        <div id="reserved-login-view">
+          <form onsubmit="handleReservedLogin(event)" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="form-group">
+              <label for="login-username">Username</label>
+              <input type="text" id="login-username" class="form-control" required autocomplete="username" placeholder="Inserisci username">
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" class="form-control" required autocomplete="current-password" placeholder="Inserisci password">
+            </div>
+            <div id="login-error-msg" style="display:none; background:#fee2e2; color:#b91c1c; border:1.5px solid #fca5a5; border-radius:10px; padding:10px 12px; font-size:0.88rem; font-weight:700;">
+              ❌ Username o password non corretti.
+            </div>
+            <button type="submit" class="btn btn-teal" style="width:100%;">🔓 ACCEDI ALL'AREA RISERVATA</button>
+            <button type="button" class="btn btn-outline" style="width:100%; min-height:42px; font-size:0.86rem;" onclick="switchReservedView('recovery')">
+              🔑 Recupera credenziali / Password dimenticata
+            </button>
+          </form>
+        </div>
+
+        <!-- VISTA 2: RECUPERO CREDENZIALI -->
+        <div id="reserved-recovery-view" style="display:none;">
+          <form onsubmit="handleCredentialRecovery(event)" style="display:flex; flex-direction:column; gap:14px;">
+            <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.5;">
+              Inserisci il codice di sicurezza dell'Istituto per visualizzare le credenziali attive o impostare una nuova password.
+            </p>
+            <div class="form-group">
+              <label for="recovery-code">Codice di Sicurezza *</label>
+              <input type="text" id="recovery-code" class="form-control" required placeholder="Es. ITAS-ITC-2026">
+            </div>
+            <div class="form-group">
+              <label for="recovery-new-password">Nuova Password (opzionale)</label>
+              <input type="text" id="recovery-new-password" class="form-control" placeholder="Lascia vuoto per mantenere quella attuale">
+            </div>
+            <div id="recovery-feedback-msg" style="display:none; border-radius:10px; padding:10px 12px; font-size:0.88rem; font-weight:700;"></div>
+            <button type="submit" class="btn btn-amber" style="width:100%;">✅ VERIFICA E RECUPERA</button>
+            <button type="button" class="btn btn-outline" style="width:100%; min-height:42px;" onclick="switchReservedView('login')">
+              ⬅ Torna al Login
+            </button>
+          </form>
+        </div>
+
+        <!-- VISTA 3: DASHBOARD PANNELLO DI CONTROLLO -->
+        <div id="reserved-dashboard-view" style="display:none;">
+          <div style="background:#ecfdf5; border:1.5px solid #10b981; border-radius:14px; padding:14px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:0.78rem; font-weight:800; color:#047857; text-transform:uppercase;">Sessione Attiva</div>
+              <div style="font-size:1.05rem; font-weight:900; color:#064e3b;">👤 <span id="dashboard-username-label">danilo.ardillo</span></div>
+            </div>
+            <button type="button" class="btn btn-danger" style="min-height:38px; padding:6px 12px; font-size:0.84rem;" onclick="logoutEditor()">🚪 Esci</button>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button type="button" class="btn btn-teal" style="width:100%;" onclick="closeReservedModal(); enterEditorOnCampus('itc');">
+              🛠️ Modifica Mappa &amp; Video — 1ª Sede ITC
+            </button>
+            <button type="button" class="btn btn-indigo" style="width:100%;" onclick="closeReservedModal(); enterEditorOnCampus('itas');">
+              🛠️ Modifica Mappa &amp; Video — 2ª Sede ITAS
+            </button>
+            <button type="button" class="btn btn-amber" style="width:100%;" onclick="closeReservedModal(); openHomeCustomizer();">
+              🎨 Personalizza Home Page, Testi, Foto &amp; MP3
+            </button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <button type="button" class="btn btn-outline" style="font-size:0.84rem; padding:10px;" onclick="exportFullLimPackage()">
+                📂 Esporta Cartella LIM
+              </button>
+              <button type="button" class="btn btn-outline" style="font-size:0.84rem; padding:10px;" onclick="triggerImportFolder()">
+                📁 Importa Cartella LIM
+              </button>
+            </div>
+            <button type="button" class="btn btn-outline" style="width:100%; min-height:42px; font-size:0.86rem;" onclick="toggleChangePasswordBox()">
+              🔑 Cambia Password Area Riservata
+            </button>
+
+            <div id="change-password-box" style="display:none; background:#f8fafc; border:1.5px solid var(--border-light); border-radius:12px; padding:12px;">
+              <label for="dashboard-new-pwd" style="display:block; font-size:0.84rem; font-weight:800; margin-bottom:6px;">Nuova Password</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="dashboard-new-pwd" class="form-control" placeholder="Inserisci nuova password">
+                <button type="button" class="btn btn-teal" style="min-height:42px; padding:8px 14px;" onclick="saveNewPasswordFromDashboard()">Salva</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" style="margin-left:auto;" onclick="closeReservedModal()">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       6. MODALE PERSONALIZZAZIONE HOME PAGE (TESTI, FOTO SEDI, INDIRIZZI, MP3)
+       ======================================================================== -->
+  <div id="home-customizer-modal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="closeModalOnBackdrop(event, 'home-customizer-modal')">
+    <div class="modal-dialog" style="max-width:860px;">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:0.78rem; color:#fde68a; font-weight:800; text-transform:uppercase;">Configurazione Home Page &amp; Atmosfera Audio</div>
+          <h2 style="font-size:1.3rem; font-weight:900;">🎨 Personalizza Home Page &amp; Musiche MP3</h2>
+        </div>
+        <button type="button" class="btn btn-outline" style="min-height:44px; padding:8px 14px;" onclick="closeHomeCustomizer()">✖ CHIUDI</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Sezione 0: Testi Header e Descrizioni Sedi Home Page -->
+        <h3 style="font-size:1.05rem; color:var(--navy-900); margin-bottom:10px;">📝 Testi Header, Sottotitolo e Descrizioni Sedi</h3>
+        <div class="form-grid" style="margin-bottom:22px; background:#f8fafc; border:1.5px solid var(--border-light); border-radius:14px; padding:14px;">
+          <div class="form-group full">
+            <label for="custom-home-badge">Badge / Credito in alto (Header)</label>
+            <input type="text" id="custom-home-badge" class="form-control" placeholder="🏫 TOUR VIRTUALE INTERATTIVO • OFFLINE / LIM">
+          </div>
+          <div class="form-group full">
+            <label for="custom-home-subtitle">Sottotitolo Home Page</label>
+            <textarea id="custom-home-subtitle" class="form-control" rows="2" placeholder="Scegli una delle due sedi dell'Istituto..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="custom-itc-title">Titolo 1ª Sede ITC</label>
+            <input type="text" id="custom-itc-title" class="form-control" placeholder="Sede ITC — Via Nazionale">
+          </div>
+          <div class="form-group">
+            <label for="custom-itc-address">Indirizzo / Sottotitolo 1ª Sede ITC</label>
+            <input type="text" id="custom-itc-address" class="form-control" placeholder="📍 Via Nazionale — Corigliano-Rossano (CS)">
+          </div>
+          <div class="form-group">
+            <label for="custom-itas-title">Titolo 2ª Sede ITAS</label>
+            <input type="text" id="custom-itas-title" class="form-control" placeholder="Sede ITAS — Via Ugo Gigli">
+          </div>
+          <div class="form-group">
+            <label for="custom-itas-address">Indirizzo / Sottotitolo 2ª Sede ITAS</label>
+            <input type="text" id="custom-itas-address" class="form-control" placeholder="📍 Via Ugo Gigli — Corigliano-Rossano (CS)">
+          </div>
+        </div>
+
+        <!-- Sezione 1: Cambio Fotografie delle due Sedi -->
+        <h3 style="font-size:1.05rem; color:var(--navy-900); margin-bottom:10px;">📸 Fotografie delle Due Sedi nella Home Page</h3>
+        <div class="form-grid" style="margin-bottom:22px;">
+          <div class="upload-slot-card" style="margin-top:0;">
+            <div class="upload-slot-header">
+              <span>1ª Sede ITC — Via Nazionale</span>
+              <button type="button" class="btn btn-danger" style="min-height:30px; padding:3px 8px; font-size:0.75rem;" onclick="resetCampusPhoto('itc')">Ripristina ITC.jpg</button>
+            </div>
+            <img id="preview-custom-campus-itc" src="ITC.jpg" alt="Anteprima ITC" onerror="handleCampusImgError(this, 'itc')" style="width:100%; height:130px; object-fit:cover; border-radius:8px; border:1px solid #cbd5e1;">
+            <label class="btn btn-teal" style="min-height:42px; padding:8px 12px; font-size:0.86rem; cursor:pointer;">
+              📁 Cambia Foto Sede ITC
+              <input type="file" accept="image/*" style="display:none;" onchange="handleCampusPhotoUpload(event, 'itc')">
+            </label>
+          </div>
+
+          <div class="upload-slot-card" style="margin-top:0;">
+            <div class="upload-slot-header">
+              <span>2ª Sede ITAS — Via Ugo Gigli</span>
+              <button type="button" class="btn btn-danger" style="min-height:30px; padding:3px 8px; font-size:0.75rem;" onclick="resetCampusPhoto('itas')">Ripristina ITAS.jpg</button>
+            </div>
+            <img id="preview-custom-campus-itas" src="ITAS.jpg" alt="Anteprima ITAS" onerror="handleCampusImgError(this, 'itas')" style="width:100%; height:130px; object-fit:cover; border-radius:8px; border:1px solid #cbd5e1;">
+            <label class="btn btn-indigo" style="min-height:42px; padding:8px 12px; font-size:0.86rem; cursor:pointer;">
+              📁 Cambia Foto Sede ITAS
+              <input type="file" accept="image/*" style="display:none;" onchange="handleCampusPhotoUpload(event, 'itas')">
+            </label>
+          </div>
+        </div>
+
+        <!-- Sezione 2: Gestione Indirizzi di Studio -->
+        <h3 style="font-size:1.05rem; color:var(--navy-900); margin-bottom:10px;">🎓 Indirizzi di Studio dell'Istituto</h3>
+        <div class="form-grid">
+          <div style="background:#f8fafc; border:1.5px solid var(--border-light); border-radius:14px; padding:14px;">
+            <div style="font-weight:800; color:var(--teal-600); margin-bottom:10px;">Indirizzi 1ª Sede ITC (Via Nazionale)</div>
+            <div id="custom-tracks-editor-itc" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
+            <button type="button" class="btn btn-outline" style="width:100%; min-height:42px; font-size:0.88rem;" onclick="addCustomTrack('itc')">
+              ➕ Aggiungi Indirizzo a Sede ITC
+            </button>
+          </div>
+
+          <div style="background:#f8fafc; border:1.5px solid var(--border-light); border-radius:14px; padding:14px;">
+            <div style="font-weight:800; color:var(--indigo-600); margin-bottom:10px;">Indirizzi 2ª Sede ITAS (Via Ugo Gigli)</div>
+            <div id="custom-tracks-editor-itas" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
+            <button type="button" class="btn btn-outline" style="width:100%; min-height:42px; font-size:0.88rem;" onclick="addCustomTrack('itas')">
+              ➕ Aggiungi Indirizzo a Sede ITAS
+            </button>
+          </div>
+        </div>
+
+        <!-- Sezione 3: Musiche di Atmosfera MP3 (Home, ITC, ITAS) -->
+        <h3 style="font-size:1.05rem; color:var(--navy-900); margin:22px 0 10px;">🎵 Musiche di Atmosfera (MP3) — Home Page e Due Sedi</h3>
+        <div class="form-grid">
+          <div class="upload-slot-card" style="margin-top:0;">
+            <div class="upload-slot-header">
+              <span>🏠 Musica Home Page</span>
+              <button type="button" class="btn btn-danger" style="min-height:30px; padding:3px 8px; font-size:0.75rem;" onclick="removeAmbientMusic('home')">Rimuovi</button>
+            </div>
+            <div id="music-status-home" class="upload-status-text">Nessun MP3 caricato</div>
+            <label class="btn btn-outline" style="min-height:40px; padding:6px 12px; font-size:0.84rem; cursor:pointer;">
+              🎵 Scegli MP3 Home
+              <input type="file" accept="audio/mpeg,audio/mp3,audio/*" style="display:none;" onchange="handleAmbientMusicUpload(event, 'home')">
+            </label>
+          </div>
+
+          <div class="upload-slot-card" style="margin-top:0;">
+            <div class="upload-slot-header">
+              <span>🏫 Musica 1ª Sede ITC</span>
+              <button type="button" class="btn btn-danger" style="min-height:30px; padding:3px 8px; font-size:0.75rem;" onclick="removeAmbientMusic('itc')">Rimuovi</button>
+            </div>
+            <div id="music-status-itc" class="upload-status-text">Nessun MP3 caricato</div>
+            <label class="btn btn-teal" style="min-height:40px; padding:6px 12px; font-size:0.84rem; cursor:pointer;">
+              🎵 Scegli MP3 ITC
+              <input type="file" accept="audio/mpeg,audio/mp3,audio/*" style="display:none;" onchange="handleAmbientMusicUpload(event, 'itc')">
+            </label>
+          </div>
+
+          <div class="upload-slot-card" style="margin-top:0; grid-column: 1 / -1;">
+            <div class="upload-slot-header">
+              <span>🏫 Musica 2ª Sede ITAS</span>
+              <button type="button" class="btn btn-danger" style="min-height:30px; padding:3px 8px; font-size:0.75rem;" onclick="removeAmbientMusic('itas')">Rimuovi</button>
+            </div>
+            <div id="music-status-itas" class="upload-status-text">Nessun MP3 caricato</div>
+            <label class="btn btn-indigo" style="min-height:40px; padding:6px 12px; font-size:0.84rem; cursor:pointer;">
+              🎵 Scegli MP3 ITAS
+              <input type="file" accept="audio/mpeg,audio/mp3,audio/*" style="display:none;" onchange="handleAmbientMusicUpload(event, 'itas')">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" onclick="resetHomeCustomization()">
+          🔄 Ripristina Valori Predefiniti Home
+        </button>
+        <button type="button" class="btn btn-teal" onclick="saveHomeCustomization()">
+          💾 SALVA MODIFICHE HOME PAGE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       7. MODALE GUIDA RAPIDA & LIGHTBOX FOTO SEDI
+       ======================================================================== -->
+  <div id="guide-modal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="closeModalOnBackdrop(event, 'guide-modal')">
+    <div class="modal-dialog" style="max-width:740px;">
+      <div class="modal-header">
+        <h2 style="font-size:1.3rem; font-weight:900;">ℹ️ Guida al Tour Virtuale ITAS-ITC "Corigliano-Rossano"</h2>
+        <button type="button" class="btn btn-outline" style="min-height:44px; padding:8px 14px;" onclick="closeGuideModal()">✖ CHIUDI</button>
+      </div>
+      <div class="modal-body" style="line-height:1.6; color:var(--text-main);">
+        <p style="margin-bottom:12px;">
+          Benvenuti nel percorso video interattivo dell'Istituto <strong>ITAS-ITC "Corigliano-Rossano"</strong>, progettato per funzionare completamente offline su <strong>LIM, Tablet e PC</strong>.
+        </p>
+        <ul style="padding-left:20px; display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+          <li><strong>Scelta delle 2 Sedi:</strong> Dalla Home Page puoi accedere alla <em>1ª Sede ITC (Via Nazionale)</em> oppure alla <em>2ª Sede ITAS (Via Ugo Gigli)</em> e filtrare per singolo indirizzo di studio.</li>
+          <li><strong>Mappe ad Icone e Video Tour:</strong> Clicca sulle icone nella mappa per avviare il video (YouTube incorporato o MP4 locale) di presentazione dell'aula o del laboratorio selezionato.</li>
+          <li><strong>Esportazione e Importazione Cartella LIM:</strong> Dall'<strong>Area Riservata</strong> premi <strong>📂 Esporta in Cartella LIM</strong> per salvare direttamente in un'unica cartella (anche su chiavetta USB) il file JSON insieme a tutti i video, loghi e immagini, e poi usa <strong>📁 Importa Cartella LIM</strong> sulla LIM.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-teal" style="margin-left:auto;" onclick="closeGuideModal()">HO CAPITO</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="photo-lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="closeModalOnBackdrop(event, 'photo-lightbox-modal')">
+    <div class="modal-dialog" style="max-width:960px;">
+      <div class="modal-header">
+        <h2 id="lightbox-campus-title" style="font-size:1.25rem; font-weight:900;">Fotografia Sede</h2>
+        <button type="button" class="btn btn-outline" style="min-height:44px; padding:8px 14px;" onclick="closeCampusPhotoLightbox()">✖ CHIUDI</button>
+      </div>
+      <div class="modal-body" style="background:#071122; text-align:center; padding:16px;">
+        <img id="lightbox-campus-img" src="" alt="Fotografia ingrandita sede" style="max-width:100%; max-height:66vh; border-radius:14px; object-fit:contain;">
+        <p id="lightbox-campus-caption" style="color:#cbd5e1; margin-top:12px; font-weight:700;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeCampusPhotoLightbox()">Chiudi Anteprima</button>
+        <button type="button" id="lightbox-go-map-btn" class="btn btn-teal">🗺️ Apri Mappa di questa Sede</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- Elemento Audio nascosto per la musica di atmosfera MP3 -->
+  <audio id="ambient-audio-player" loop preload="auto"></audio>
+
+  <!-- ========================================================================
+       LOGICA JAVASCRIPT COMPLETA (SOLO VIDEO + OFFLINE + SYNC CARTELLA LIM)
+       ======================================================================== -->
+  <script>
+    /* 1. CREDENZIALI AREA RISERVATA (PREDEFINITE + RECUPERO) */
+    const AUTH_STORAGE_KEY = 'itas_itc_editor_credentials_v1';
+    const AUTH_SESSION_KEY = 'itas_itc_editor_session_active';
+    const DEFAULT_CREDENTIALS = {
+      username: 'danilo.ardillo',
+      password: 'danilo',
+      recoveryCode: 'ITAS-ITC-2026'
+    };
+
+    let isEditorAuthenticated = false;
+
+    function getStoredCredentials() {
+      try {
+        const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.username && parsed.password) {
+            return { ...DEFAULT_CREDENTIALS, ...parsed };
+          }
+        }
+      } catch (e) {}
+      return { ...DEFAULT_CREDENTIALS };
+    }
+
+    function saveStoredCredentials(creds) {
+      try {
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(creds));
+      } catch (e) {}
+    }
+
+    function restoreAuthSession() {
+      try {
+        isEditorAuthenticated = sessionStorage.getItem(AUTH_SESSION_KEY) === '1';
+      } catch (e) {
+        isEditorAuthenticated = false;
+      }
+      updateAuthUI();
+    }
+
+    function updateAuthUI() {
+      const btnHome = document.getElementById('btn-area-riservata');
+      const btnNav = document.getElementById('btn-nav-reserved');
+      const btnToggle = document.getElementById('btn-toggle-editor');
+
+      if (isEditorAuthenticated) {
+        const creds = getStoredCredentials();
+        if (btnHome) {
+          btnHome.innerHTML = `🔓 AREA RISERVATA (${creds.username})`;
+          btnHome.className = 'btn btn-teal';
+        }
+        if (btnNav) {
+          btnNav.innerHTML = '🔓 AREA RISERVATA';
+        }
+        if (btnToggle) {
+          btnToggle.style.display = 'inline-flex';
+        }
+      } else {
+        if (btnHome) {
+          btnHome.innerHTML = '🔒 AREA RISERVATA';
+          btnHome.className = 'btn btn-amber';
+        }
+        if (btnNav) {
+          btnNav.innerHTML = '🔒 AREA RISERVATA';
+        }
+        if (btnToggle) {
+          btnToggle.style.display = 'none';
+        }
+        if (editorMode) {
+          editorMode = false;
+          document.getElementById('editor-banner').classList.remove('active');
+          document.getElementById('icon-map-stage').classList.remove('editor-cursor');
+        }
+      }
+    }
+
+    function openReservedArea() {
+      const modal = document.getElementById('reserved-modal');
+      document.getElementById('login-error-msg').style.display = 'none';
+      document.getElementById('recovery-feedback-msg').style.display = 'none';
+      document.getElementById('change-password-box').style.display = 'none';
+
+      if (isEditorAuthenticated) {
+        const creds = getStoredCredentials();
+        document.getElementById('dashboard-username-label').textContent = creds.username;
+        switchReservedView('dashboard');
+      } else {
+        document.getElementById('login-username').value = '';
+        document.getElementById('login-password').value = '';
+        switchReservedView('login');
+      }
+      modal.classList.add('open');
+    }
+
+    function closeReservedModal() {
+      document.getElementById('reserved-modal').classList.remove('open');
+    }
+
+    function switchReservedView(viewName) {
+      document.getElementById('reserved-login-view').style.display = viewName === 'login' ? 'block' : 'none';
+      document.getElementById('reserved-recovery-view').style.display = viewName === 'recovery' ? 'block' : 'none';
+      document.getElementById('reserved-dashboard-view').style.display = viewName === 'dashboard' ? 'block' : 'none';
+    }
+
+    function handleReservedLogin(event) {
+      event.preventDefault();
+      const inputUser = document.getElementById('login-username').value.trim();
+      const inputPass = document.getElementById('login-password').value;
+      const creds = getStoredCredentials();
+
+      if (inputUser.toLowerCase() === creds.username.toLowerCase() && inputPass === creds.password) {
+        isEditorAuthenticated = true;
+        try { sessionStorage.setItem(AUTH_SESSION_KEY, '1'); } catch (e) {}
+        document.getElementById('login-error-msg').style.display = 'none';
+        document.getElementById('dashboard-username-label').textContent = creds.username;
+        updateAuthUI();
+        switchReservedView('dashboard');
+        showToast(`✅ Accesso effettuato come ${creds.username}`);
+      } else {
+        document.getElementById('login-error-msg').style.display = 'block';
+      }
+    }
+
+    function handleCredentialRecovery(event) {
+      event.preventDefault();
+      const codeInput = document.getElementById('recovery-code').value.trim();
+      const newPassInput = document.getElementById('recovery-new-password').value;
+      const feedback = document.getElementById('recovery-feedback-msg');
+      const creds = getStoredCredentials();
+
+      if (codeInput.toUpperCase() === creds.recoveryCode.toUpperCase()) {
+        if (newPassInput.trim().length > 0) {
+          creds.password = newPassInput.trim();
+          saveStoredCredentials(creds);
+        }
+        feedback.style.display = 'block';
+        feedback.style.background = '#ecfdf5';
+        feedback.style.color = '#065f46';
+        feedback.style.border = '1.5px solid #10b981';
+        feedback.innerHTML = `✅ Credenziali verificate!<br>Username: <strong>${creds.username}</strong><br>Password attiva: <strong>${creds.password}</strong>`;
+        document.getElementById('login-username').value = creds.username;
+        document.getElementById('login-password').value = creds.password;
+      } else {
+        feedback.style.display = 'block';
+        feedback.style.background = '#fee2e2';
+        feedback.style.color = '#b91c1c';
+        feedback.style.border = '1.5px solid #fca5a5';
+        feedback.textContent = '❌ Codice di sicurezza non valido (suggerimento: ITAS-ITC-2026).';
+      }
+    }
+
+    function toggleChangePasswordBox() {
+      const box = document.getElementById('change-password-box');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function saveNewPasswordFromDashboard() {
+      const newPwd = document.getElementById('dashboard-new-pwd').value.trim();
+      if (!newPwd) {
+        showToast('⚠️ Inserisci una nuova password valida.');
+        return;
+      }
+      const creds = getStoredCredentials();
+      creds.password = newPwd;
+      saveStoredCredentials(creds);
+      document.getElementById('dashboard-new-pwd').value = '';
+      document.getElementById('change-password-box').style.display = 'none';
+      showToast('🔐 Password aggiornata con successo!');
+    }
+
+    function logoutEditor() {
+      isEditorAuthenticated = false;
+      try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch (e) {}
+      updateAuthUI();
+      closeReservedModal();
+      if (document.getElementById('app-screen').style.display === 'flex') {
+        renderCampusView();
+      }
+      showToast('🚪 Sessione Area Riservata chiusa.');
+    }
+
+    function enterEditorOnCampus(campus) {
+      if (!isEditorAuthenticated) {
+        openReservedArea();
+        return;
+      }
+      startCampusTour(campus, 'ALL');
+      if (!editorMode) {
+        toggleEditorMode();
+      }
+    }
+
+    /* 2. ARCHIVIO LOCALE OFFLINE INDEXEDDB (VIDEO, FOTO SEDI E LOGHI ICONE) */
+    const DB_NAME = 'ItasItcVirtualTourDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'mediaFiles';
+
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB non supportato'));
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'key' });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function saveBlobToDB(key, fileBlob, fileName, mimeType) {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put({
+          key,
+          blob: fileBlob,
+          name: fileName,
+          type: mimeType || fileBlob.type,
+          updatedAt: Date.now()
+        });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getBlobFromDB(key) {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteBlobFromDB(key) {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getAllRecordsFromDB() {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    /* 3. DATI ISTITUZIONALI: SEDE ITC E SEDE ITAS + INDIRIZZI PERSONALIZZABILI */
+    const TRACKS_STORAGE_KEY = 'itas_itc_custom_tracks_v1';
+    const HOME_TEXTS_STORAGE_KEY = 'itas_itc_home_texts_v1';
+    const DEFAULT_HOME_TEXTS = {
+      badge: '🏫 TOUR VIRTUALE INTERATTIVO • OFFLINE / LIM',
+      subtitle: 'Scegli una delle due sedi dell\'Istituto o seleziona direttamente l\'indirizzo di studio per esplorare la mappa interattiva e guardare i video degli spazi didattici e dei laboratori.',
+      itcTitle: 'Sede ITC — Via Nazionale',
+      itcAddress: '📍 Via Nazionale — Corigliano-Rossano (CS)',
+      itasTitle: 'Sede ITAS — Via Ugo Gigli',
+      itasAddress: '📍 Via Ugo Gigli — Corigliano-Rossano (CS)'
+    };
+    let HOME_TEXTS = { ...DEFAULT_HOME_TEXTS };
+
+    /* Gestione Musiche di Atmosfera MP3 (Home, ITC, ITAS) */
+    const AMBIENT_MUSIC_CACHE = { home: null, itc: null, itas: null };
+    const AMBIENT_MUSIC_NAMES = { home: '', itc: '', itas: '' };
+    let isAmbientMusicEnabled = false;
+    let currentMusicContext = 'home';
+
+    function loadHomeTexts() {
+      try {
+        const saved = localStorage.getItem(HOME_TEXTS_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            HOME_TEXTS = { ...DEFAULT_HOME_TEXTS, ...parsed };
+          }
+        }
+      } catch (e) {}
+    }
+
+    function persistHomeTexts() {
+      try {
+        localStorage.setItem(HOME_TEXTS_STORAGE_KEY, JSON.stringify(HOME_TEXTS));
+      } catch (e) {}
+    }
+
+    function applyHomeTextsToDOM() {
+      const badgeEl = document.getElementById('home-brand-badge');
+      const subEl = document.getElementById('home-hero-subtitle');
+      const itcTitleEl = document.getElementById('home-title-itc');
+      const itcAddrEl = document.getElementById('home-address-itc');
+      const itasTitleEl = document.getElementById('home-title-itas');
+      const itasAddrEl = document.getElementById('home-address-itas');
+      if (badgeEl) badgeEl.textContent = HOME_TEXTS.badge;
+      if (subEl) subEl.textContent = HOME_TEXTS.subtitle;
+      if (itcTitleEl) itcTitleEl.textContent = HOME_TEXTS.itcTitle;
+      if (itcAddrEl) itcAddrEl.textContent = HOME_TEXTS.itcAddress;
+      if (itasTitleEl) itasTitleEl.textContent = HOME_TEXTS.itasTitle;
+      if (itasAddrEl) itasAddrEl.textContent = HOME_TEXTS.itasAddress;
+    }
+
+    async function hydrateAmbientMusic() {
+      for (const ctx of ['home', 'itc', 'itas']) {
+        try {
+          const rec = await getBlobFromDB(`ambient_music_${ctx}`);
+          if (rec && rec.blob) {
+            if (AMBIENT_MUSIC_CACHE[ctx]) URL.revokeObjectURL(AMBIENT_MUSIC_CACHE[ctx]);
+            AMBIENT_MUSIC_CACHE[ctx] = URL.createObjectURL(rec.blob);
+            AMBIENT_MUSIC_NAMES[ctx] = rec.name || `musica_${ctx}.mp3`;
+          } else {
+            if (AMBIENT_MUSIC_CACHE[ctx]) URL.revokeObjectURL(AMBIENT_MUSIC_CACHE[ctx]);
+            AMBIENT_MUSIC_CACHE[ctx] = null;
+            AMBIENT_MUSIC_NAMES[ctx] = '';
+          }
+        } catch (e) {
+          AMBIENT_MUSIC_CACHE[ctx] = null;
+          AMBIENT_MUSIC_NAMES[ctx] = '';
+        }
+      }
+      updateAmbientMusicStatusLabels();
+      updateAmbientMusicButtons();
+    }
+
+    function updateAmbientMusicStatusLabels() {
+      for (const ctx of ['home', 'itc', 'itas']) {
+        const el = document.getElementById(`music-status-${ctx}`);
+        if (!el) continue;
+        if (AMBIENT_MUSIC_NAMES[ctx]) {
+          el.textContent = `✅ MP3 caricato: ${AMBIENT_MUSIC_NAMES[ctx]}`;
+          el.classList.add('loaded');
+        } else {
+          el.textContent = 'Nessun MP3 caricato';
+          el.classList.remove('loaded');
+        }
+      }
+    }
+
+    function updateAmbientMusicButtons() {
+      const label = isAmbientMusicEnabled ? '🔊 Musica ON' : '🔇 Musica OFF';
+      ['btn-music-home', 'btn-music-app'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.textContent = label;
+        btn.classList.toggle('playing', isAmbientMusicEnabled);
+      });
+    }
+
+    function playAmbientForContext(ctx) {
+      currentMusicContext = ctx;
+      const audio = document.getElementById('ambient-audio-player');
+      if (!audio) return;
+      const url = AMBIENT_MUSIC_CACHE[ctx];
+      if (!isAmbientMusicEnabled || !url) {
+        audio.pause();
+        return;
+      }
+      if (audio.dataset.currentCtx !== ctx || audio.src !== url) {
+        audio.src = url;
+        audio.dataset.currentCtx = ctx;
+      }
+      audio.volume = 0.35;
+      audio.play().catch(() => {
+        isAmbientMusicEnabled = false;
+        updateAmbientMusicButtons();
+      });
+    }
+
+    function toggleAmbientMusic() {
+      const url = AMBIENT_MUSIC_CACHE[currentMusicContext];
+      if (!url) {
+        showToast('ℹ️ Carica un file MP3 dall\'Area Riservata → Personalizza Home Page.');
+        return;
+      }
+      isAmbientMusicEnabled = !isAmbientMusicEnabled;
+      updateAmbientMusicButtons();
+      if (isAmbientMusicEnabled) {
+        playAmbientForContext(currentMusicContext);
+        showToast(`🎵 Riproduzione: ${AMBIENT_MUSIC_NAMES[currentMusicContext]}`);
+      } else {
+        const audio = document.getElementById('ambient-audio-player');
+        if (audio) audio.pause();
+      }
+    }
+
+    async function handleAmbientMusicUpload(event, ctx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        await saveBlobToDB(`ambient_music_${ctx}`, file, file.name, file.type || 'audio/mpeg');
+        await hydrateAmbientMusic();
+        showToast(`🎵 Musica MP3 "${file.name}" salvata per ${ctx.toUpperCase()}!`);
+      } catch (e) {
+        showToast('⚠️ Errore nel salvataggio del file MP3.');
+      }
+    }
+
+    async function removeAmbientMusic(ctx) {
+      await deleteBlobFromDB(`ambient_music_${ctx}`).catch(() => {});
+      await hydrateAmbientMusic();
+      if (currentMusicContext === ctx) {
+        const audio = document.getElementById('ambient-audio-player');
+        if (audio) {
+          audio.pause();
+          audio.removeAttribute('src');
+          audio.dataset.currentCtx = '';
+        }
+      }
+      showToast(`🗑️ Musica MP3 rimossa (${ctx.toUpperCase()}).`);
+    }
+
+    const DEFAULT_CAMPUS_TRACKS = {
+      itc: [
+        { code: 'AFM', icon: '💼', label: '1. AFM — Amministrazione, Finanza e Marketing' },
+        { code: 'MODA', icon: '👗', label: '2. Sistema Moda' },
+        { code: 'TS', icon: '⚽', label: '3. TS — Turismo Sportivo' },
+        { code: 'SIA', icon: '💻', label: '4. SIA — Sistemi Informativi Aziendali' }
+      ],
+      itas: [
+        { code: 'LES', icon: '🧠', label: '1. LES — Liceo Scienze Umane Opz. Economico Sociale' },
+        { code: 'SSAS', icon: '🩺', label: '2. SSAS — Servizi per la Sanità e l\'Assistenza Sociale' },
+        { code: 'ODO', icon: '🦷', label: '3. ODO — Odontotecnico' },
+        { code: 'OTTICO', icon: '👓', label: '4. Ottico' }
+      ]
+    };
+
+    let CAMPUS_TRACKS = JSON.parse(JSON.stringify(DEFAULT_CAMPUS_TRACKS));
+    const CAMPUS_IMAGE_CACHE = { itc: null, itas: null };
+    const CAMPUS_IMAGE_NAMES = { itc: 'ITC.jpg', itas: 'ITAS.jpg' };
+    const CUSTOM_LOGO_CACHE = {};
+
+    function loadCustomTracks() {
+      try {
+        const saved = localStorage.getItem(TRACKS_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.itc) && Array.isArray(parsed.itas)) {
+            CAMPUS_TRACKS = parsed;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function persistCustomTracks() {
+      try {
+        localStorage.setItem(TRACKS_STORAGE_KEY, JSON.stringify(CAMPUS_TRACKS));
+      } catch (e) {}
+    }
+
+    /* Fallback SVG generato offline nel caso ITC.jpg / ITAS.jpg non siano presenti */
+    function generateFallbackCampusSvgDataUrl(campus) {
+      const isItc = campus === 'itc';
+      const title = isItc ? '1ª SEDE ITC — VIA NAZIONALE' : '2ª SEDE ITAS — VIA UGO GIGLI';
+      const sub = isItc ? 'AFM • Sistema Moda • Turismo Sportivo • SIA' : 'LES • SSAS • Odontotecnico • Ottico';
+      const c1 = isItc ? '#0d9488' : '#4f46e5';
+      const c2 = isItc ? '#0b192c' : '#1e1b4b';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c2}"/><stop offset="100%" stop-color="${c1}"/></linearGradient></defs>
+        <rect width="800" height="400" fill="url(#g)"/>
+        <rect x="40" y="40" width="720" height="320" rx="24" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+        <text x="400" y="155" text-anchor="middle" font-size="64">🏫</text>
+        <text x="400" y="220" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="bold">${title}</text>
+        <text x="400" y="258" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="16">${sub}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function handleCampusImgError(imgEl, campus) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+      imgEl.dataset.fallbackApplied = '1';
+      imgEl.src = generateFallbackCampusSvgDataUrl(campus);
+    }
+
+    async function hydrateCampusImages() {
+      for (const campus of ['itc', 'itas']) {
+        try {
+          const rec = await getBlobFromDB(`campus_photo_${campus}`);
+          if (rec && rec.blob) {
+            if (CAMPUS_IMAGE_CACHE[campus]) URL.revokeObjectURL(CAMPUS_IMAGE_CACHE[campus]);
+            CAMPUS_IMAGE_CACHE[campus] = URL.createObjectURL(rec.blob);
+            CAMPUS_IMAGE_NAMES[campus] = rec.name || (campus === 'itc' ? 'ITC.jpg' : 'ITAS.jpg');
+          } else {
+            CAMPUS_IMAGE_CACHE[campus] = null;
+            CAMPUS_IMAGE_NAMES[campus] = campus === 'itc' ? 'ITC.jpg' : 'ITAS.jpg';
+          }
+        } catch (e) {
+          CAMPUS_IMAGE_CACHE[campus] = null;
+        }
+      }
+      applyCampusImagesToDOM();
+    }
+
+    function getCampusPhotoUrl(campus) {
+      if (CAMPUS_IMAGE_CACHE[campus]) return CAMPUS_IMAGE_CACHE[campus];
+      return campus === 'itc' ? 'ITC.jpg' : 'ITAS.jpg';
+    }
+
+    function applyCampusImagesToDOM() {
+      const itcImg = document.getElementById('home-img-itc');
+      const itasImg = document.getElementById('home-img-itas');
+      if (itcImg) {
+        itcImg.dataset.fallbackApplied = '0';
+        itcImg.src = getCampusPhotoUrl('itc');
+      }
+      if (itasImg) {
+        itasImg.dataset.fallbackApplied = '0';
+        itasImg.src = getCampusPhotoUrl('itas');
+      }
+
+      const navImg = document.getElementById('navbar-campus-img');
+      if (navImg) {
+        navImg.dataset.fallbackApplied = '0';
+        navImg.src = getCampusPhotoUrl(currentCampus);
+      }
+    }
+
+    /* Precaricamento Loghi Personalizzati dei Pulsanti Icona dalla Memoria Locale */
+    async function hydrateAllCustomIconLogos() {
+      for (const spot of spots) {
+        if (spot.hasCustomLogo || spot.customLogoName) {
+          try {
+            const rec = await getBlobFromDB(`spot_logo_${spot.id}`);
+            if (rec && rec.blob) {
+              if (CUSTOM_LOGO_CACHE[spot.id]) URL.revokeObjectURL(CUSTOM_LOGO_CACHE[spot.id]);
+              CUSTOM_LOGO_CACHE[spot.id] = URL.createObjectURL(rec.blob);
+              spot.hasCustomLogo = true;
+              spot.customLogoName = rec.name || spot.customLogoName;
+            } else {
+              spot.hasCustomLogo = false;
+            }
+          } catch (e) {
+            spot.hasCustomLogo = false;
+          }
+        }
+      }
+    }
+
+    function getSpotAvatarHtml(spot, fallbackEmoji) {
+      if (spot.hasCustomLogo && CUSTOM_LOGO_CACHE[spot.id]) {
+        return `<img class="pin-custom-logo" src="${CUSTOM_LOGO_CACHE[spot.id]}" alt="${escapeHtml(spot.title)}">`;
+      }
+      return escapeHtml(spot.icon || fallbackEmoji || '🏫');
+    }
+
+    const DEFAULT_SPOTS = [
+      /* --- PUNTI SEDE ITC (VIA NAZIONALE) — SOLO VIDEO --- */
+      {
+        id: 'itc-hub',
+        campus: 'itc',
+        track: 'ALL',
+        title: 'Ingresso & Hub Accoglienza ITC',
+        icon: '🏛️',
+        color: '#0d9488',
+        x: 50,
+        y: 18,
+        mediaType: 'MP4',
+        description: 'Sede centrale ITC in Via Nazionale a Corigliano-Rossano. Punto di accoglienza, segreteria didattica e orientamento per gli indirizzi AFM, Sistema Moda, Turismo Sportivo e SIA.',
+        specs: ['Sede: 1ª Sede ITC — Via Nazionale', 'Indirizzi: AFM, Moda, TS, SIA', 'Formato: Video Tour HD'],
+        link: '',
+        customMedia: {},
+        hasCustomLogo: false,
+        customLogoName: ''
+      },
+      {
+        id: 'itc-afm',
+        campus: 'itc',
+        track: 'AFM',
+        title: 'Laboratorio Economia & Impresa (AFM)',
+        icon: '💼',
+        color: '#0284c7',
+        x: 22,
+        y: 44,
+        mediaType: 'MP4',
+        description: 'Spazio dedicato all\'indirizzo Amministrazione, Finanza e Marketing (AFM): simulazione d\'impresa, contabilità digitale, diritto ed economia aziendale.',
+        specs: ['Indirizzo: 1. AFM', 'Dotazione: Postazioni gestionali e LIM 75"', 'Competenze: Bilancio, Marketing, Finanza'],
+        link: '',
+        customMedia: {},
+        hasCustomLogo: false,
+        customLogoName: ''
+      },
+      {
+        id: 'itc-moda',
+        campus: 'itc',
+        track: 'MODA',
+        title: 'Atelier & Laboratorio Sistema Moda',
+        icon: '👗',
+        color: '#db2777',
+        x: 78,
+        y: 44,
+        mediaType: 'MP4',
+        description: 'Laboratorio creativo del settore Sistema Moda: progettazione figurini, modellistica sartoriale, tessuti innovativi e CAD tessile.',
+        specs: ['Indirizzo: 2. Sistema Moda', 'Dotazione: Tavoli da taglio, manichini, CAD', 'Progetti: Sfilate e collezioni d\'Istituto'],
+        link: '',
+        customMedia: {},
+        hasCustomLogo: false,
+        customLogoName: ''
+      },
+      {
+        id: 'itc-ts',
+        campus: 'itc',
+        track: 'TS',
+        title: 'Polo Sportivo & Management (TS)',
+        icon: '⚽',
+        color: '#059669',
+        x: 26,
+        y: 77,
+        mediaType: 'MP4',
+        description: 'Area dedicata all\'indirizzo Turismo Sportivo (TS): organizzazione eventi sportivi, management delle società atletiche, marketing territoriale e attività motorie.',
+        specs: ['Indirizzo: 3. Turismo Sportivo (TS)', 'Impianti: Palestra polivalente e campi esterni', 'Sbocchi: Management sportivo e turismo'],
+        link: '',
+        customMedia: {},
+        hasCustomLogo: false,
+        customLogoName: ''
+      },
+      {
+        id: 'itc-sia',
+        campus: 'itc',
+        track: 'SIA',
+        title: 'Laboratorio Informatica & Reti (SIA)',
+        icon: '💻',
+        color: '#4f46e5',
+        x: 74,
+        y: 77,
+        mediaType: 'MP4',
+        description: 'Laboratorio ad alte prestazioni dell\'indirizzo Sistemi Informativi Aziendali (SIA): programmazione, database, cyber-security e sviluppo software gestionale.',
+        specs: ['Indirizzo: 4. SIA', 'Dotazione: 28 PC i7, Server Lab, Fibra', 'Linguaggi: Python, SQL, Web & App'],
+        link: '',
+        customMedia: {},
+        hasCustomLogo: false,
+        customLogoName: ''
+      },
+
+      /* --- PUNTI SEDE ITAS (VIA UGO GIGLI) — SOLO VIDEO --- */
+      {
+        id: 'itas-hub',
+        campus: 'itas',
+        track: 'ALL',
+        title: 'Ingresso & Aula Magna ITAS',
+        icon: '🏫',
+        color: '#4f46e5',
+        x: 50,
+        y: 18,
+        mediaType: 'MP4',
+        description: 'Plesso ITAS situato in Via Ugo Gigli a Corigliano-Rossano. Sede del Liceo Economico Sociale (LES) e degli indirizzi Socio-Sanitario (SSAS), Odontotecnico (ODO) e Ottico.',
+        specs: ['Sede: 2ª Sede ITAS — Via Ugo Gigli', 'Indirizzi: LES, SSAS, ODO, Ottico', 'Spazi: Aula Magna multimediale'],
+        link: '',
+        customMedia: {},
+        hasCustomLogo: false,
+        customLogoName: ''
+      },
+      {
+        id: 'itas-les',
+        campus: 'itas',
+        track: 'LES',
+        title: 'Aula Multimediale Liceo (LES)',
+        icon: '🧠',
+        color: '#7c3aed',
+        x: 22,
+        y: 44,
+        mediaType: 'MP4',
+        description: 'Ambiente didattico del Liceo delle Scienze Umane — Opzione Economico Sociale (LES): scienze giuridiche, economia politica, psicologia, sociologia e lingue straniere.',
+        specs: ['Indirizzo: 1. LES', 'Focus: Scienze Umane, Diritto ed Economia', 'Metodologia: Debate e ricerca sociale'],
+        link: '',
+        customMedia: {},
+        hasCustomLogo: false,
+        customLogoName: ''
+      },
+      {
+        id: 'itas-ssas',
+        campus: 'itas',
+        track: 'SSAS',
+        title: 'Laboratorio Socio-Sanitario (SSAS)',
+        icon: '🩺',
+        color: '#0d9488',
+        x: 78,
+        y: 44,
+        mediaType: 'MP4',
+        description: 'Laboratorio dell\'indirizzo Servizi per la Sanità e l\'Assistenza Sociale (SSAS): metodologie operative, educazione alla salute, inclusione e primo soccorso.',
+        specs: ['Indirizzo: 2. SSAS', 'Dotazione: Simulatori assistenziali e ausili', 'PCTO: Enti sanitari e strutture sociali'],
+        link: '',
+        customMedia: {},
+        hasCustomLogo: false,
+        customLogoName: ''
+      },
+      {
+        id: 'itas-odo',
+        campus: 'itas',
+        track: 'ODO',
+        title: 'Laboratorio Odontotecnico (ODO)',
+        icon: '🦷',
+        color: '#0284c7',
+        x: 26,
+        y: 77,
+        mediaType: 'MP4',
+        description: 'Laboratorio professionale dell\'indirizzo Odontotecnico (ODO): modellazione anatomica, protesi dentali, scanner 3D e tecnologia dei materiali dentari.',
+        specs: ['Indirizzo: 3. ODO — Odontotecnico', 'Dotazione: Banchi aspirati, forni ceramica, CAD 3D', 'Abilitazione: Arte ausiliaria sanitaria'],
+        link: '',
+        customMedia: {},
+        hasCustomLogo: false,
+        customLogoName: ''
+      },
+      {
+        id: 'itas-ottico',
+        campus: 'itas',
+        track: 'OTTICO',
+        title: 'Laboratorio Optometria & Ottica',
+        icon: '👓',
+        color: '#d97706',
+        x: 74,
+        y: 77,
+        mediaType: 'MP4',
+        description: 'Laboratorio specialistico dell\'indirizzo Ottico: esame della vista, optometria, contattologia, assemblaggio lenti oftalmiche e strumentazione ottica.',
+        specs: ['Indirizzo: 4. Ottico', 'Dotazione: Riuniti optometrici e frontifocometri', 'Abilitazione: Arte ausiliaria di Ottico'],
+        link: '',
+        customMedia: {},
+        hasCustomLogo: false,
+        customLogoName: ''
+      }
+    ];
+
+    const ICON_PALETTE = ['🏫', '🏛️', '💼', '👗', '⚽', '💻', '🧠', '🩺', '🦷', '👓', '🔬', '📚', '🎨', '🎥', '🎬', '🌐', '🏆', '🧪', '📐', '💡'];
+    const COLOR_PALETTE = ['#0d9488', '#0284c7', '#4f46e5', '#7c3aed', '#db2777', '#e11d48', '#d97706', '#059669'];
+
+    const STORAGE_KEY = 'itas_itc_corigliano_rossano_spots_v2';
+
+    /* 4. STATO GLOBALE APPLICAZIONE */
+    let spots = [];
+    let currentCampus = 'itc';
+    let currentTrackFilter = 'ALL';
+    let editorMode = false;
+    let activeSpot = null;
+    let activeObjectUrls = [];
+    let isPlayingSimulated = false;
+    let simProgress = 0;
+    let simAnimId = null;
+    let draggedSpotId = null;
+
+    /* Stato Temporaneo Editor Icone & Logo */
+    let tempCustomLogoFile = null;
+    let tempCustomLogoPreviewUrl = null;
+    let tempRemoveCustomLogo = false;
+    let pendingVideoFile = null;
+
+    /* 5. INIZIALIZZAZIONE */
+    window.addEventListener('DOMContentLoaded', async () => {
+      restoreAuthSession();
+      loadHomeTexts();
+      loadCustomTracks();
+      loadSpots();
+      await hydrateCampusImages();
+      await hydrateAmbientMusic();
+      await hydrateAllCustomIconLogos();
+      renderHomePage();
+      checkUrlHashDeepLink();
+    });
+
+    function loadSpots() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            spots = parsed.map(s => ({ ...s, mediaType: 'MP4' }));
+            return;
+          }
+        }
+      } catch (e) {}
+      spots = JSON.parse(JSON.stringify(DEFAULT_SPOTS));
+    }
+
+    function persistSpots() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(spots));
+      } catch (e) {}
+    }
+
+    function revokeActiveObjectUrls() {
+      activeObjectUrls.forEach(u => URL.revokeObjectURL(u));
+      activeObjectUrls = [];
+    }
+
+    /* 6. RENDERING HOME PAGE */
+    function renderHomePage() {
+      applyHomeTextsToDOM();
+      applyCampusImagesToDOM();
+      for (const campus of ['itc', 'itas']) {
+        const listEl = document.getElementById(`home-track-list-${campus}`);
+        const countEl = document.getElementById(`home-count-${campus}`);
+        const campusSpots = spots.filter(s => s.campus === campus);
+        if (countEl) countEl.textContent = campusSpots.length;
+
+        if (listEl) {
+          listEl.innerHTML = CAMPUS_TRACKS[campus].map(t => {
+            const shortLabel = t.label.replace(/^\d+\.\s*/, '');
+            return `
+            <button type="button" class="track-circle-card" onclick="startCampusTour('${campus}', '${t.code}')" title="${escapeHtml(t.label)}">
+              <span class="track-circle-badge">${escapeHtml(t.icon)}</span>
+              <span class="track-circle-code">${escapeHtml(t.code)}</span>
+              <span class="track-circle-name">${escapeHtml(shortLabel)}</span>
+            </button>
+          `;
+          }).join('');
+        }
+      }
+    }
+
+    /* 7. NAVIGAZIONE TRA HOME PAGE E MAPPA SEDI */
+    function goHome() {
+      stopSimulatedPlayback();
+      revokeActiveObjectUrls();
+      document.getElementById('app-screen').style.display = 'none';
+      document.getElementById('home-screen').style.display = 'flex';
+      playAmbientForContext('home');
+      renderHomePage();
+      try {
+        if (window.location.protocol !== 'blob:' && window.location.pathname) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        } else {
+          window.location.hash = '';
+        }
+      } catch (e) {
+        try {
+          window.location.hash = '';
+        } catch (err) {}
+      }
+    }
+
+    function startCampusTour(campus, trackFilter = 'ALL') {
+      currentCampus = campus;
+      currentTrackFilter = trackFilter;
+      document.getElementById('home-screen').style.display = 'none';
+      document.getElementById('app-screen').style.display = 'flex';
+      playAmbientForContext(campus);
+      renderCampusView();
+    }
+
+    function switchCampus(campus) {
+      currentCampus = campus;
+      currentTrackFilter = 'ALL';
+      playAmbientForContext(campus);
+      renderCampusView();
+    }
+
+    function setTrackFilter(trackCode) {
+      currentTrackFilter = trackCode;
+      renderCampusView();
+    }
+
+    function renderCampusView() {
+      const stage = document.getElementById('icon-map-stage');
+      if (!stage) return;
+
+      document.querySelectorAll('.campus-switch-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.campus === currentCampus);
+      });
+
+      stage.classList.remove('itc-theme', 'itas-theme');
+      stage.classList.add(currentCampus === 'itc' ? 'itc-theme' : 'itas-theme');
+
+      const navImg = document.getElementById('navbar-campus-img');
+      const navLabel = document.getElementById('navbar-campus-label');
+      if (navImg) {
+        navImg.dataset.fallbackApplied = '0';
+        navImg.src = getCampusPhotoUrl(currentCampus);
+      }
+      if (navLabel) navLabel.textContent = currentCampus === 'itc' ? 'Plesso ITC' : 'Plesso ITAS';
+
+      const subtitle = currentCampus === 'itc'
+        ? '📍 1ª Sede ITC — Via Nazionale, Corigliano-Rossano'
+        : '📍 2ª Sede ITAS — Via Ugo Gigli, Corigliano-Rossano';
+      const subtitleEl = document.getElementById('active-campus-subtitle');
+      const boardTitleEl = document.getElementById('map-board-title');
+      if (subtitleEl) subtitleEl.textContent = subtitle;
+      if (boardTitleEl) {
+        boardTitleEl.textContent = currentCampus === 'itc'
+          ? 'Mappa Interattiva — Sede ITC (Via Nazionale)'
+          : 'Mappa Interattiva — Sede ITAS (Via Ugo Gigli)';
+      }
+
+      const pillsContainer = document.getElementById('tracks-filter-pills');
+      if (pillsContainer) {
+        const tracks = CAMPUS_TRACKS[currentCampus] || [];
+        pillsContainer.innerHTML = `
+          <button class="filter-pill ${currentTrackFilter === 'ALL' ? 'active' : ''}" onclick="setTrackFilter('ALL')">
+            🌐 Tutti gli Indirizzi
+          </button>
+          ${tracks.map(t => `
+            <button class="filter-pill ${currentTrackFilter === t.code ? 'active' : ''}" onclick="setTrackFilter('${t.code}')">
+              ${escapeHtml(t.icon)} ${escapeHtml(t.code)}
+            </button>
+          `).join('')}
+        `;
+      }
+
+      renderBackdropSvg();
+      renderPinsAndSidebar();
+    }
+
+    function renderBackdropSvg() {
+      const svg = document.getElementById('map-backdrop-svg');
+      const isItc = currentCampus === 'itc';
+      const strokeMain = isItc ? '#0d9488' : '#4f46e5';
+      const fillZone = isItc ? 'rgba(13, 148, 136, 0.08)' : 'rgba(79, 70, 229, 0.08)';
+      const campusSpots = spots.filter(s => s.campus === currentCampus);
+
+      const linesSvg = campusSpots.map(s => `
+        <line x1="500" y1="115" x2="${s.x * 10}" y2="${s.y * 6.2}"
+              stroke="${strokeMain}" stroke-width="3.5" stroke-dasharray="10,8" opacity="0.35" />
+      `).join('');
+
+      svg.innerHTML = `
+        <rect x="35" y="30" width="930" height="560" rx="28" fill="${fillZone}" stroke="${strokeMain}" stroke-width="2" stroke-opacity="0.22" />
+        <circle cx="500" cy="310" r="190" fill="none" stroke="${strokeMain}" stroke-width="2" stroke-dasharray="6,8" opacity="0.25" />
+        ${linesSvg}
+        <text x="500" y="572" text-anchor="middle" fill="${strokeMain}" opacity="0.45" font-size="14" font-weight="800" letter-spacing="2">
+          ${isItc ? 'CAMPUS ITC — VIA NAZIONALE (AFM • SISTEMA MODA • TS • SIA)' : 'CAMPUS ITAS — VIA UGO GIGLI (LES • SSAS • ODO • OTTICO)'}
+        </text>
+      `;
+    }
+
+    function renderPinsAndSidebar() {
+      const pinsLayer = document.getElementById('map-pins-layer');
+      const sidebarList = document.getElementById('sidebar-spot-list');
+      const campusSpots = spots.filter(s => s.campus === currentCampus);
+
+      document.getElementById('sidebar-count-badge').textContent = campusSpots.length;
+
+      pinsLayer.innerHTML = campusSpots.map(spot => {
+        const matchesFilter = currentTrackFilter === 'ALL' || spot.track === 'ALL' || spot.track === currentTrackFilter;
+        const hasVideo = (spot.customMedia && spot.customMedia.MP4) || Boolean(extractYouTubeEmbedUrl(spot.link));
+        const avatarContent = getSpotAvatarHtml(spot, '🏫');
+
+        return `
+          <div class="map-pin ${matchesFilter ? '' : 'dimmed'}"
+               style="left:${spot.x}%; top:${spot.y}%;"
+               data-spot-id="${spot.id}"
+               onmousedown="startDragPin(event, '${spot.id}')"
+               ontouchstart="startDragPin(event, '${spot.id}')"
+               onclick="handlePinClick(event, '${spot.id}')">
+            <div class="pin-circle-wrap">
+              <div class="pin-pulse-ring" style="background:${spot.color};"></div>
+              <div class="pin-avatar" style="border-color:${spot.color};">
+                ${avatarContent}
+              </div>
+              <span class="pin-media-pill">${extractYouTubeEmbedUrl(spot.link) ? 'YOUTUBE' : 'VIDEO'}</span>
+              ${hasVideo ? '<span class="pin-custom-dot" title="Video collegato">★</span>' : ''}
+            </div>
+            <div class="pin-label-card">
+              ${escapeHtml(spot.title)}
+              <span class="pin-subtrack">${spot.track === 'ALL' ? 'Spazio Comune' : 'Indirizzo ' + escapeHtml(spot.track)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      sidebarList.innerHTML = campusSpots.map(spot => {
+        const avatarContent = getSpotAvatarHtml(spot, '🏫');
+        const isYt = Boolean(extractYouTubeEmbedUrl(spot.link));
+        return `
+          <button class="spot-item" onclick="openSpotDetail('${spot.id}')">
+            <div class="spot-item-icon" style="border-color:${spot.color};">${avatarContent}</div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:800; color:var(--navy-900); font-size:0.95rem; margin-bottom:3px;">${escapeHtml(spot.title)}</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">
+                <span style="color:${isYt ? '#dc2626' : '#059669'};">${isYt ? '▶️ YOUTUBE' : '🎬 VIDEO'}</span> • ${spot.track === 'ALL' ? 'Tutte le classi' : spot.track}
+              </div>
+            </div>
+            <span style="font-weight:900; color:var(--teal-600);">➔</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* 8. MODALITÀ EDITOR (SOLO UTENTE AUTENTICATO) */
+    function toggleEditorMode() {
+      if (!isEditorAuthenticated) {
+        openReservedArea();
+        return;
+      }
+      editorMode = !editorMode;
+      const btn = document.getElementById('btn-toggle-editor');
+      const banner = document.getElementById('editor-banner');
+      const stage = document.getElementById('icon-map-stage');
+
+      if (editorMode) {
+        btn.innerHTML = '🎨 MODIFICA MAPPA &amp; ICONE: ON';
+        btn.className = 'btn btn-teal';
+        banner.classList.add('active');
+        stage.classList.add('editor-cursor');
+        showToast('🛠️ Modalità Editor attiva: clicca sulla mappa o trascina le icone.');
+      } else {
+        btn.innerHTML = '🎨 MODIFICA MAPPA &amp; ICONE: OFF';
+        btn.className = 'btn btn-amber';
+        banner.classList.remove('active');
+        stage.classList.remove('editor-cursor');
+      }
+    }
+
+    function handleStageClick(event) {
+      if (!editorMode || !isEditorAuthenticated) return;
+      if (event.target.closest('.map-pin')) return;
+      const stage = document.getElementById('icon-map-stage');
+      const rect = stage.getBoundingClientRect();
+      const x = Math.max(8, Math.min(92, Math.round(((event.clientX - rect.left) / rect.width) * 100)));
+      const y = Math.max(10, Math.min(88, Math.round(((event.clientY - rect.top) / rect.height) * 100)));
+      openNewSpotForm(x, y);
+    }
+
+    function handlePinClick(event, spotId) {
+      event.stopPropagation();
+      if (draggedSpotId === 'MOVED') {
+        draggedSpotId = null;
+        return;
+      }
+      if (editorMode && isEditorAuthenticated) {
+        openEditSpotForm(spotId);
+      } else {
+        openSpotDetail(spotId);
+      }
+    }
+
+    function startDragPin(event, spotId) {
+      if (!editorMode || !isEditorAuthenticated) return;
+      const stage = document.getElementById('icon-map-stage');
+      const rect = stage.getBoundingClientRect();
+      let moved = false;
+
+      const onMove = (moveEvt) => {
+        const clientX = moveEvt.touches ? moveEvt.touches[0].clientX : moveEvt.clientX;
+        const clientY = moveEvt.touches ? moveEvt.touches[0].clientY : moveEvt.clientY;
+        const x = Math.max(8, Math.min(92, Math.round(((clientX - rect.left) / rect.width) * 100)));
+        const y = Math.max(10, Math.min(88, Math.round(((clientY - rect.top) / rect.height) * 100)));
+        const spot = spots.find(s => s.id === spotId);
+        if (spot) {
+          spot.x = x;
+          spot.y = y;
+          moved = true;
+          renderBackdropSvg();
+          renderPinsAndSidebar();
+        }
+      };
+
+      const onUp = () => {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        window.removeEventListener('touchmove', onMove);
+        window.removeEventListener('touchend', onUp);
+        if (moved) {
+          draggedSpotId = 'MOVED';
+          persistSpots();
+          showToast('📍 Posizione icona aggiornata!');
+        }
+      };
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      window.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('touchend', onUp);
+    }
+
+    /* 9. SCHEDA VIDEO PUNTO SENSIBILE (SOLO VIDEO) */
+    async function openSpotDetail(spotId) {
+      const spot = spots.find(s => s.id === spotId);
+      if (!spot) return;
+      activeSpot = spot;
+
+      if (spot.campus !== currentCampus) {
+        currentCampus = spot.campus;
+        renderCampusView();
+      }
+
+      const detailIconBox = document.getElementById('detail-icon-box');
+      detailIconBox.innerHTML = getSpotAvatarHtml(spot, '🏫');
+      detailIconBox.style.border = `3px solid ${spot.color}`;
+
+      document.getElementById('detail-title').textContent = spot.title;
+      document.getElementById('detail-track-badge').textContent = `${spot.campus === 'itc' ? '1ª SEDE ITC' : '2ª SEDE ITAS'} • ${spot.track === 'ALL' ? 'SPAZIO COMUNE' : 'INDIRIZZO ' + spot.track}`;
+      document.getElementById('detail-description').textContent = spot.description;
+
+      const btnDetailEdit = document.getElementById('btn-detail-edit-spot');
+      if (btnDetailEdit) {
+        btnDetailEdit.style.display = isEditorAuthenticated ? 'inline-flex' : 'none';
+      }
+
+      const specsList = document.getElementById('detail-specs');
+      specsList.innerHTML = (spot.specs || []).map(item => {
+        const parts = item.split(':');
+        return parts.length > 1
+          ? `<li><strong>${escapeHtml(parts[0])}:</strong><span>${escapeHtml(parts.slice(1).join(':'))}</span></li>`
+          : `<li><span>${escapeHtml(item)}</span></li>`;
+      }).join('');
+
+      const baseUrl = window.location.href.split('#')[0];
+      document.getElementById('detail-anchor-url').value = `${baseUrl}#sede=${spot.campus}&spot=${spot.id}`;
+
+      const extWrap = document.getElementById('detail-external-link-wrap');
+      const extLink = document.getElementById('detail-external-link');
+      const ytEmbedUrl = extractYouTubeEmbedUrl(spot.link);
+      if (spot.link && spot.link.trim() !== '') {
+        extWrap.style.display = 'block';
+        extLink.href = normalizeExternalUrl(spot.link);
+        extLink.innerHTML = ytEmbedUrl ? '▶️ Apri video su YouTube' : '🔗 Apri Risorsa / Link Collegato';
+      } else {
+        extWrap.style.display = 'none';
+      }
+
+      document.getElementById('detail-modal').classList.add('open');
+      await loadSpotVideoPlayer();
+    }
+
+    /* Estrae l'ID di un video YouTube da vari formati di URL (watch, youtu.be, shorts, live, embed) */
+    function extractYouTubeVideoId(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') return null;
+      const url = rawUrl.trim();
+      if (!url) return null;
+
+      const patterns = [
+        /(?:youtube\.com\/watch\?(?:.*&)?v=)([a-zA-Z0-9_-]{11})/,
+        /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube-nocookie\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
+        /(?:youtube\.com\/v\/)([a-zA-Z0-9_-]{11})/
+      ];
+      for (const p of patterns) {
+        const m = url.match(p);
+        if (m && m[1]) return m[1];
+      }
+      return null;
+    }
+
+    function extractYouTubeEmbedUrl(rawUrl) {
+      const videoId = extractYouTubeVideoId(rawUrl);
+      if (!videoId) return null;
+      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      const originParam = isHttp ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
+      return `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1&enablejsapi=1${originParam}`;
+    }
+
+    function normalizeExternalUrl(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return `https://${trimmed}`;
+    }
+
+    function updateYouTubeLinkPreview() {
+      const input = document.getElementById('edit-spot-link');
+      const status = document.getElementById('edit-yt-preview-status');
+      if (!input || !status) return;
+      const val = input.value.trim();
+      if (!val) {
+        status.style.color = 'var(--text-muted)';
+        status.innerHTML = 'Incolla un link YouTube: verrà riconosciuto e salvato nella scheda dell\'aula/laboratorio.';
+        return;
+      }
+      const ytId = extractYouTubeVideoId(val);
+      if (ytId) {
+        status.style.color = 'var(--emerald-600)';
+        status.innerHTML = `✅ <strong>Video YouTube riconosciuto</strong> (ID: <code>${escapeHtml(ytId)}</code>) — Premi <strong>Salva Link YouTube</strong> per confermare.`;
+      } else {
+        status.style.color = 'var(--teal-600)';
+        status.innerHTML = '🔗 Link esterno rilevato (verrà mostrato come pulsante collegato nella scheda).';
+      }
+    }
+
+    function closeDetailModal() {
+      stopSimulatedPlayback();
+      revokeActiveObjectUrls();
+      const realBox = document.getElementById('real-media-box');
+      if (realBox) realBox.innerHTML = '';
+      document.getElementById('detail-modal').classList.remove('open');
+    }
+
+    function editCurrentDetailSpot() {
+      if (!activeSpot) return;
+      if (!isEditorAuthenticated) {
+        openReservedArea();
+        return;
+      }
+      const id = activeSpot.id;
+      closeDetailModal();
+      openEditSpotForm(id);
+    }
+
+    async function loadSpotVideoPlayer() {
+      if (!activeSpot) return;
+      stopSimulatedPlayback();
+      revokeActiveObjectUrls();
+
+      const realBox = document.getElementById('real-media-box');
+      const simCanvasBox = document.getElementById('simulated-canvas-box');
+      const simControls = document.getElementById('simulated-player-controls');
+      const sourceBadge = document.getElementById('media-source-badge');
+      const statusPill = document.getElementById('video-status-pill');
+
+      realBox.style.display = 'none';
+      realBox.innerHTML = '';
+      simCanvasBox.style.display = 'none';
+      simControls.style.display = 'none';
+
+      /* 1. Priorità al video YouTube incorporato se presente un link valido */
+      const ytId = extractYouTubeVideoId(activeSpot.link);
+      const ytEmbedUrl = extractYouTubeEmbedUrl(activeSpot.link);
+      if (ytEmbedUrl && ytId) {
+        const cleanHref = normalizeExternalUrl(activeSpot.link);
+        const isLocalFile = window.location.protocol === 'file:';
+        const thumbUrl = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+        realBox.style.display = 'flex';
+        realBox.style.flexDirection = 'column';
+        realBox.style.gap = '10px';
+        sourceBadge.textContent = 'YOUTUBE COLLEGATO';
+        sourceBadge.style.background = '#dc2626';
+        statusPill.innerHTML = '▶️ Video dal Canale YouTube della Scuola';
+        document.getElementById('media-stage-label').textContent = `${activeSpot.title} — YouTube`;
+        realBox.innerHTML = isLocalFile
+          ? `
+            <div style="position:relative; width:100%; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#0f172a; border:1.5px solid #334155;">
+              <img src="${thumbUrl}" alt="${escapeHtml(activeSpot.title)}" onerror="this.style.display='none'" style="width:100%; height:100%; object-fit:cover; opacity:0.55; display:block;">
+              <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,23,42,0.35), rgba(15,23,42,0.92)); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; text-align:center;">
+                <div style="font-weight:800; color:#ffffff; font-size:1.05rem; margin-bottom:6px;">▶️ Video YouTube Collegato</div>
+                <p style="color:#e2e8f0; font-size:0.84rem; line-height:1.45; max-width:440px; margin-bottom:14px;">
+                  In modalità locale (<code>file://</code>) YouTube richiede l'apertura diretta; quando pubblichi il sito online partirà qui dentro.
+                </p>
+                <a href="${escapeHtml(cleanHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-teal" style="background:#dc2626; color:#fff; border:none;">
+                  ▶️ Guarda il Video su YouTube
+                </a>
+              </div>
+            </div>
+          `
+          : `
+            <iframe class="youtube-embed" src="${ytEmbedUrl}" title="${escapeHtml(activeSpot.title)}" referrerpolicy="no-referrer-when-downgrade" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <div style="font-size:0.8rem; color:#cbd5e1; text-align:center;">
+              Problemi di riproduzione? <a href="${escapeHtml(cleanHref)}" target="_blank" rel="noopener noreferrer" style="color:#5eead4; font-weight:800;">Apri direttamente su YouTube</a>.
+            </div>
+          `;
+        return;
+      }
+
+      /* 2. In alternativa, riproduci il file video locale salvato in IndexedDB */
+      const customVideoMeta = activeSpot.customMedia && activeSpot.customMedia.MP4;
+      if (customVideoMeta) {
+        try {
+          const record = await getBlobFromDB(`${activeSpot.id}_MP4`);
+          if (record && record.blob) {
+            const objUrl = URL.createObjectURL(record.blob);
+            activeObjectUrls.push(objUrl);
+            realBox.style.display = 'flex';
+            sourceBadge.textContent = `VIDEO CARICATO: ${record.name}`;
+            sourceBadge.style.background = '#059669';
+            statusPill.innerHTML = '🎬 Video Ufficiale Caricato';
+            document.getElementById('media-stage-label').textContent = `${activeSpot.title} — Video`;
+            realBox.innerHTML = `<video src="${objUrl}" controls autoplay playsinline></video>`;
+            return;
+          }
+        } catch (err) {}
+      }
+
+      sourceBadge.textContent = customVideoMeta ? `VIDEO MANCANTE: ${customVideoMeta}` : 'ANTEPRIMA VIDEO OFFLINE';
+      sourceBadge.style.background = customVideoMeta ? '#d97706' : '#0d9488';
+      statusPill.innerHTML = customVideoMeta ? '⚠️ Importa la cartella LIM per caricare il file video' : '🎬 Anteprima Video Aula / Laboratorio';
+      document.getElementById('media-stage-label').textContent = `${activeSpot.title} — Video Tour`;
+      simCanvasBox.style.display = 'flex';
+      simControls.style.display = 'flex';
+      simProgress = 0;
+      updateSimulatedPlayerUI();
+      drawSimulatedVideoFrame(activeSpot, 0);
+    }
+
+    function drawSimulatedVideoFrame(spot, progress) {
+      const canvas = document.getElementById('media-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#071122';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const pan = Math.sin(progress * Math.PI * 2) * 35;
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#182e52');
+      grad.addColorStop(1, spot.color || '#059669');
+      ctx.fillStyle = grad;
+      ctx.fillRect(20 + pan * 0.3, 20, canvas.width - 40, canvas.height - 40);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 2;
+      for (let i = 60; i < canvas.width - 40; i += 70) {
+        ctx.beginPath(); ctx.moveTo(i, 20); ctx.lineTo(i, canvas.height - 20); ctx.stroke();
+      }
+
+      ctx.font = '68px system-ui';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(spot.icon || '🎬', 320 + pan, 155);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 22px system-ui';
+      ctx.fillText(`🎬 Video Tour: ${spot.title}`, 320, 248);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 14px system-ui';
+      const hintText = (spot.customMedia && spot.customMedia.MP4)
+        ? `File "${spot.customMedia.MP4}" non ancora importato su questo dispositivo`
+        : 'Incolla un link YouTube o carica un file .MP4 dall\'Area Riservata';
+      ctx.fillText(hintText, 320, 284);
+    }
+
+    function toggleSimulatedPlayback() {
+      isPlayingSimulated = !isPlayingSimulated;
+      updateSimulatedPlayerUI();
+      if (isPlayingSimulated) {
+        const step = () => {
+          if (!isPlayingSimulated) return;
+          simProgress += 0.004;
+          if (simProgress >= 1) {
+            simProgress = 0;
+            isPlayingSimulated = false;
+            updateSimulatedPlayerUI();
+            drawSimulatedVideoFrame(activeSpot, 0);
+            return;
+          }
+          updateSimulatedPlayerUI();
+          drawSimulatedVideoFrame(activeSpot, simProgress);
+          simAnimId = requestAnimationFrame(step);
+        };
+        simAnimId = requestAnimationFrame(step);
+      } else if (simAnimId) {
+        cancelAnimationFrame(simAnimId);
+      }
+    }
+
+    function stopSimulatedPlayback() {
+      isPlayingSimulated = false;
+      if (simAnimId) cancelAnimationFrame(simAnimId);
+    }
+
+    function seekSimulatedPlayback(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      simProgress = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      updateSimulatedPlayerUI();
+      if (activeSpot) drawSimulatedVideoFrame(activeSpot, simProgress);
+    }
+
+    function updateSimulatedPlayerUI() {
+      document.getElementById('btn-play-pause').textContent = isPlayingSimulated ? '⏸ PAUSA' : '▶ AVVIA VIDEO';
+      document.getElementById('player-progress-fill').style.width = `${Math.round(simProgress * 100)}%`;
+      const secs = Math.round(simProgress * 30);
+      document.getElementById('player-time-label').textContent = `00:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    /* 10. FORM EDITOR ICONA / LOGO PERSONALIZZATO + UPLOAD FILE VIDEO */
+    let selectedEditorIcon = '🏫';
+    let selectedEditorColor = '#0d9488';
+
+    function populateEditorTrackOptions() {
+      const sel = document.getElementById('edit-spot-track');
+      const tracks = CAMPUS_TRACKS[currentCampus];
+      sel.innerHTML = `
+        <option value="ALL">🌐 Spazio Comune (Tutti gli indirizzi)</option>
+        ${tracks.map(t => `<option value="${escapeHtml(t.code)}">${escapeHtml(t.icon)} ${escapeHtml(t.label)}</option>`).join('')}
+      `;
+    }
+
+    function renderIconAndColorPickers() {
+      const iconPicker = document.getElementById('edit-icon-picker');
+      const colorPicker = document.getElementById('edit-color-picker');
+      if (iconPicker) {
+        iconPicker.innerHTML = ICON_PALETTE.map(ic => `
+          <button type="button" class="icon-choice-btn ${ic === selectedEditorIcon ? 'selected' : ''}" onclick="selectEditorIcon('${ic}')">
+            ${ic}
+          </button>
+        `).join('');
+      }
+      if (colorPicker) {
+        colorPicker.innerHTML = COLOR_PALETTE.map(col => `
+          <button type="button" class="color-swatch ${col === selectedEditorColor ? 'selected' : ''}" style="background:${col};" onclick="selectEditorColor('${col}')"></button>
+        `).join('');
+      }
+
+      const existingId = document.getElementById('edit-spot-id').value;
+      updateCustomLogoPreviewBox(existingId || null);
+    }
+
+    function selectEditorIcon(ic) {
+      selectedEditorIcon = ic;
+      renderIconAndColorPickers();
+    }
+
+    function selectEditorColor(col) {
+      selectedEditorColor = col;
+      renderIconAndColorPickers();
+    }
+
+    function revokeTempLogoPreviewUrl() {
+      if (tempCustomLogoPreviewUrl) {
+        URL.revokeObjectURL(tempCustomLogoPreviewUrl);
+        tempCustomLogoPreviewUrl = null;
+      }
+    }
+
+    function updateCustomLogoPreviewBox(existingSpotId = null) {
+      const preview = document.getElementById('edit-custom-logo-preview');
+      const status = document.getElementById('edit-custom-logo-status');
+      const btnRemove = document.getElementById('btn-remove-custom-logo');
+      const btnQuickSave = document.getElementById('btn-quick-save-logo');
+      if (!preview || !status || !btnRemove) return;
+
+      preview.style.borderColor = selectedEditorColor;
+
+      if (tempCustomLogoFile) {
+        revokeTempLogoPreviewUrl();
+        tempCustomLogoPreviewUrl = URL.createObjectURL(tempCustomLogoFile);
+        preview.innerHTML = `<img src="${tempCustomLogoPreviewUrl}" alt="Anteprima logo" style="width:100%; height:100%; object-fit:cover;">`;
+        status.textContent = `Pronto al salvataggio: ${tempCustomLogoFile.name}`;
+        status.style.color = '#059669';
+        btnRemove.style.display = 'inline-flex';
+        if (btnQuickSave) btnQuickSave.style.display = 'inline-flex';
+      } else if (!tempRemoveCustomLogo && existingSpotId && CUSTOM_LOGO_CACHE[existingSpotId]) {
+        preview.innerHTML = `<img src="${CUSTOM_LOGO_CACHE[existingSpotId]}" alt="Logo salvato" style="width:100%; height:100%; object-fit:cover;">`;
+        status.textContent = 'Logo personalizzato attivo';
+        status.style.color = '#059669';
+        btnRemove.style.display = 'inline-flex';
+        if (btnQuickSave) btnQuickSave.style.display = 'none';
+      } else {
+        preview.textContent = selectedEditorIcon;
+        status.textContent = 'Nessun logo caricato (usa icona selezionata sotto)';
+        status.style.color = 'var(--text-muted)';
+        btnRemove.style.display = 'none';
+        if (btnQuickSave) btnQuickSave.style.display = 'none';
+      }
+    }
+
+    function handleCustomIconLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      tempCustomLogoFile = file;
+      tempRemoveCustomLogo = false;
+      const existingId = document.getElementById('edit-spot-id').value;
+      updateCustomLogoPreviewBox(existingId);
+      showToast(`🖼️ Logo "${file.name}" selezionato. Premi SALVA per applicarlo.`);
+    }
+
+    function removeCustomIconLogo() {
+      tempCustomLogoFile = null;
+      revokeTempLogoPreviewUrl();
+      tempRemoveCustomLogo = true;
+      const logoInput = document.getElementById('file-input-custom-logo');
+      if (logoInput) logoInput.value = '';
+      updateCustomLogoPreviewBox(null);
+      showToast('🗑️ Logo rimosso (verrà usata l\'icona selezionata dopo il salvataggio).');
+    }
+
+    function openNewSpotForm(x, y) {
+      if (!isEditorAuthenticated) {
+        openReservedArea();
+        return;
+      }
+      pendingVideoFile = null;
+      tempCustomLogoFile = null;
+      revokeTempLogoPreviewUrl();
+      tempRemoveCustomLogo = false;
+      document.getElementById('editor-modal-title').textContent = '➕ Nuovo Punto Video sulla Mappa';
+      document.getElementById('edit-spot-id').value = '';
+      document.getElementById('edit-spot-x').value = x;
+      document.getElementById('edit-spot-y').value = y;
+      document.getElementById('edit-spot-title').value = '';
+      document.getElementById('edit-spot-desc').value = '';
+      document.getElementById('edit-spot-specs').value = '';
+      document.getElementById('edit-spot-link').value = '';
+      document.getElementById('btn-delete-spot').style.display = 'none';
+      const logoInput = document.getElementById('file-input-custom-logo');
+      if (logoInput) logoInput.value = '';
+
+      selectedEditorIcon = currentCampus === 'itc' ? '💼' : '🔬';
+      selectedEditorColor = currentCampus === 'itc' ? '#0d9488' : '#4f46e5';
+
+      populateEditorTrackOptions();
+      renderIconAndColorPickers();
+      updateYouTubeLinkPreview();
+      resetVideoUploadStatus(null);
+      document.getElementById('editor-modal').classList.add('open');
+    }
+
+    function openEditSpotForm(spotId) {
+      if (!isEditorAuthenticated) {
+        openReservedArea();
+        return;
+      }
+      const spot = spots.find(s => s.id === spotId);
+      if (!spot) return;
+
+      pendingVideoFile = null;
+      tempCustomLogoFile = null;
+      revokeTempLogoPreviewUrl();
+      tempRemoveCustomLogo = false;
+      document.getElementById('editor-modal-title').textContent = `✏️ Modifica: ${spot.title}`;
+      document.getElementById('edit-spot-id').value = spot.id;
+      document.getElementById('edit-spot-x').value = spot.x;
+      document.getElementById('edit-spot-y').value = spot.y;
+      document.getElementById('edit-spot-title').value = spot.title;
+      document.getElementById('edit-spot-desc').value = spot.description;
+      document.getElementById('edit-spot-specs').value = (spot.specs || []).join('\n');
+      document.getElementById('edit-spot-link').value = spot.link || '';
+      document.getElementById('btn-delete-spot').style.display = 'inline-flex';
+      const logoInput = document.getElementById('file-input-custom-logo');
+      if (logoInput) logoInput.value = '';
+
+      selectedEditorIcon = spot.icon || '🏫';
+      selectedEditorColor = spot.color || '#0d9488';
+
+      populateEditorTrackOptions();
+      document.getElementById('edit-spot-track').value = spot.track || 'ALL';
+      renderIconAndColorPickers();
+      updateCustomLogoPreviewBox(spot.id);
+      updateYouTubeLinkPreview();
+      resetVideoUploadStatus(spot);
+      document.getElementById('editor-modal').classList.add('open');
+    }
+
+    function closeEditorModal() {
+      revokeTempLogoPreviewUrl();
+      document.getElementById('editor-modal').classList.remove('open');
+    }
+
+    function resetVideoUploadStatus(spot) {
+      const input = document.getElementById('file-input-MP4');
+      if (input) input.value = '';
+      const statusEl = document.getElementById('status-upload-MP4');
+      const existingName = spot && spot.customMedia && spot.customMedia.MP4;
+      if (existingName) {
+        statusEl.textContent = `✅ Video salvato: ${existingName}`;
+        statusEl.classList.add('loaded');
+      } else {
+        statusEl.textContent = 'Nessun video caricato';
+        statusEl.classList.remove('loaded');
+      }
+    }
+
+    function handleVideoFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      pendingVideoFile = file;
+      const statusEl = document.getElementById('status-upload-MP4');
+      statusEl.textContent = `⏳ Pronto al salvataggio: ${file.name}`;
+      statusEl.classList.add('loaded');
+      showToast(`🎬 Video "${file.name}" selezionato. Premi SALVA per confermare.`);
+    }
+
+    async function clearUploadedVideo() {
+      pendingVideoFile = null;
+      const spotId = document.getElementById('edit-spot-id').value;
+      if (spotId) {
+        const spot = spots.find(s => s.id === spotId);
+        if (spot && spot.customMedia && spot.customMedia.MP4) {
+          delete spot.customMedia.MP4;
+          await deleteBlobFromDB(`${spotId}_MP4`).catch(() => {});
+          persistSpots();
+        }
+      }
+      const input = document.getElementById('file-input-MP4');
+      if (input) input.value = '';
+      const statusEl = document.getElementById('status-upload-MP4');
+      statusEl.textContent = 'Nessun video caricato';
+      statusEl.classList.remove('loaded');
+      showToast('🗑️ Video rimosso.');
+    }
+
+    async function saveSpotForm(event) {
+      event.preventDefault();
+      if (!isEditorAuthenticated) {
+        openReservedArea();
+        return;
+      }
+
+      const existingId = document.getElementById('edit-spot-id').value;
+      const spotId = existingId || `spot-${Date.now()}`;
+      const title = document.getElementById('edit-spot-title').value.trim();
+      const track = document.getElementById('edit-spot-track').value;
+      const link = normalizeExternalUrl(document.getElementById('edit-spot-link').value);
+      const description = document.getElementById('edit-spot-desc').value.trim();
+      const specsRaw = document.getElementById('edit-spot-specs').value;
+      const parsedSpecs = specsRaw.split('\n').map(line => line.trim()).filter(Boolean);
+      const x = Number(document.getElementById('edit-spot-x').value) || 50;
+      const y = Number(document.getElementById('edit-spot-y').value) || 50;
+
+      let targetSpot = spots.find(s => s.id === existingId);
+      if (!targetSpot) {
+        targetSpot = {
+          id: spotId,
+          campus: currentCampus,
+          x,
+          y,
+          specs: [
+            `Sede: ${currentCampus === 'itc' ? '1ª Sede ITC — Via Nazionale' : '2ª Sede ITAS — Via Ugo Gigli'}`,
+            `Indirizzo: ${track === 'ALL' ? 'Spazio Comune' : track}`
+          ],
+          customMedia: {},
+          hasCustomLogo: false,
+          customLogoName: ''
+        };
+        spots.push(targetSpot);
+      }
+
+      targetSpot.title = title;
+      targetSpot.track = track;
+      targetSpot.mediaType = 'MP4';
+      targetSpot.link = link;
+      targetSpot.description = description;
+      targetSpot.specs = parsedSpecs;
+      targetSpot.icon = selectedEditorIcon;
+      targetSpot.color = selectedEditorColor;
+      if (!targetSpot.customMedia) targetSpot.customMedia = {};
+
+      /* Salvataggio eventuale Logo/Immagine personalizzata del pulsante icona */
+      if (tempRemoveCustomLogo) {
+        targetSpot.hasCustomLogo = false;
+        targetSpot.customLogoName = '';
+        if (CUSTOM_LOGO_CACHE[targetSpot.id]) {
+          URL.revokeObjectURL(CUSTOM_LOGO_CACHE[targetSpot.id]);
+          delete CUSTOM_LOGO_CACHE[targetSpot.id];
+        }
+        await deleteBlobFromDB(`spot_logo_${targetSpot.id}`).catch(() => {});
+      } else if (tempCustomLogoFile) {
+        try {
+          await saveBlobToDB(`spot_logo_${targetSpot.id}`, tempCustomLogoFile, tempCustomLogoFile.name, tempCustomLogoFile.type);
+          if (CUSTOM_LOGO_CACHE[targetSpot.id]) URL.revokeObjectURL(CUSTOM_LOGO_CACHE[targetSpot.id]);
+          CUSTOM_LOGO_CACHE[targetSpot.id] = URL.createObjectURL(tempCustomLogoFile);
+          targetSpot.hasCustomLogo = true;
+          targetSpot.customLogoName = tempCustomLogoFile.name;
+        } catch (err) {
+          showToast('⚠️ Errore nel salvataggio del logo icona.');
+        }
+      }
+
+      /* Salvataggio file Video in IndexedDB */
+      if (pendingVideoFile) {
+        try {
+          await saveBlobToDB(`${targetSpot.id}_MP4`, pendingVideoFile, pendingVideoFile.name, pendingVideoFile.type);
+          targetSpot.customMedia.MP4 = pendingVideoFile.name;
+        } catch (err) {
+          showToast(`⚠️ Impossibile salvare il video ${pendingVideoFile.name}`);
+        }
+      }
+
+      pendingVideoFile = null;
+      tempCustomLogoFile = null;
+      revokeTempLogoPreviewUrl();
+      tempRemoveCustomLogo = false;
+      persistSpots();
+      closeEditorModal();
+      renderCampusView();
+      renderHomePage();
+      showToast('✅ Tutte le modifiche (descrizione, specifiche, icona e video) sono state salvate!');
+    }
+
+    async function deleteCurrentEditingSpot() {
+      if (!isEditorAuthenticated) return;
+      const spotId = document.getElementById('edit-spot-id').value;
+      if (!spotId) return;
+      spots = spots.filter(s => s.id !== spotId);
+      await deleteBlobFromDB(`${spotId}_MP4`).catch(() => {});
+      await deleteBlobFromDB(`spot_logo_${spotId}`).catch(() => {});
+      if (CUSTOM_LOGO_CACHE[spotId]) {
+        URL.revokeObjectURL(CUSTOM_LOGO_CACHE[spotId]);
+        delete CUSTOM_LOGO_CACHE[spotId];
+      }
+      persistSpots();
+      closeEditorModal();
+      renderCampusView();
+      renderHomePage();
+      showToast('🗑️ Punto eliminato dalla mappa.');
+    }
+
+    /* 11. PERSONALIZZAZIONE HOME PAGE (SOLO UTENTE AUTENTICATO) */
+    function openHomeCustomizer() {
+      if (!isEditorAuthenticated) {
+        openReservedArea();
+        return;
+      }
+      document.getElementById('custom-home-badge').value = HOME_TEXTS.badge;
+      document.getElementById('custom-home-subtitle').value = HOME_TEXTS.subtitle;
+      document.getElementById('custom-itc-title').value = HOME_TEXTS.itcTitle;
+      document.getElementById('custom-itc-address').value = HOME_TEXTS.itcAddress;
+      document.getElementById('custom-itas-title').value = HOME_TEXTS.itasTitle;
+      document.getElementById('custom-itas-address').value = HOME_TEXTS.itasAddress;
+      updateAmbientMusicStatusLabels();
+      const prevItc = document.getElementById('preview-custom-campus-itc');
+      const prevItas = document.getElementById('preview-custom-campus-itas');
+      prevItc.dataset.fallbackApplied = '0';
+      prevItas.dataset.fallbackApplied = '0';
+      prevItc.src = getCampusPhotoUrl('itc');
+      prevItas.src = getCampusPhotoUrl('itas');
+      renderHomeTracksEditorList('itc');
+      renderHomeTracksEditorList('itas');
+      document.getElementById('home-customizer-modal').classList.add('open');
+    }
+
+    function closeHomeCustomizer() {
+      document.getElementById('home-customizer-modal').classList.remove('open');
+    }
+
+    async function handleCampusPhotoUpload(event, campus) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        await saveBlobToDB(`campus_photo_${campus}`, file, file.name, file.type);
+        await hydrateCampusImages();
+        const prev = document.getElementById(`preview-custom-campus-${campus}`);
+        prev.dataset.fallbackApplied = '0';
+        prev.src = getCampusPhotoUrl(campus);
+        renderHomePage();
+        showToast(`📸 Nuova foto sede ${campus.toUpperCase()} salvata!`);
+      } catch (e) {
+        showToast('⚠️ Errore durante il salvataggio della foto sede.');
+      }
+    }
+
+    async function resetCampusPhoto(campus) {
+      await deleteBlobFromDB(`campus_photo_${campus}`).catch(() => {});
+      await hydrateCampusImages();
+      const prev = document.getElementById(`preview-custom-campus-${campus}`);
+      prev.dataset.fallbackApplied = '0';
+      prev.src = getCampusPhotoUrl(campus);
+      renderHomePage();
+      showToast(`🔄 Foto sede ${campus.toUpperCase()} ripristinata.`);
+    }
+
+    function renderHomeTracksEditorList(campus) {
+      const container = document.getElementById(`custom-tracks-editor-${campus}`);
+      container.innerHTML = CAMPUS_TRACKS[campus].map((t, idx) => `
+        <div style="display:flex; gap:6px; align-items:center; background:#fff; padding:6px; border-radius:10px; border:1px solid #cbd5e1;">
+          <input type="text" value="${escapeHtml(t.icon)}" maxlength="4" style="width:44px; text-align:center; padding:6px; border:1px solid #cbd5e1; border-radius:8px; font-size:1.1rem;"
+                 onchange="updateCustomTrackField('${campus}', ${idx}, 'icon', this.value)">
+          <input type="text" value="${escapeHtml(t.code)}" style="width:76px; font-weight:800; padding:6px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.85rem;"
+                 onchange="updateCustomTrackField('${campus}', ${idx}, 'code', this.value)">
+          <input type="text" value="${escapeHtml(t.label)}" style="flex:1; padding:6px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.85rem;"
+                 onchange="updateCustomTrackField('${campus}', ${idx}, 'label', this.value)">
+          <button type="button" class="btn btn-danger" style="min-height:34px; padding:4px 8px; font-size:0.8rem;" onclick="removeCustomTrack('${campus}', ${idx})">✖</button>
+        </div>
+      `).join('');
+    }
+
+    function updateCustomTrackField(campus, idx, field, val) {
+      if (!CAMPUS_TRACKS[campus][idx]) return;
+      CAMPUS_TRACKS[campus][idx][field] = val.trim() || CAMPUS_TRACKS[campus][idx][field];
+    }
+
+    function addCustomTrack(campus) {
+      const num = CAMPUS_TRACKS[campus].length + 1;
+      CAMPUS_TRACKS[campus].push({
+        code: `IND${num}`,
+        icon: '🎓',
+        label: `${num}. Nuovo Indirizzo di Studio`
+      });
+      renderHomeTracksEditorList(campus);
+    }
+
+    function removeCustomTrack(campus, idx) {
+      if (CAMPUS_TRACKS[campus].length <= 1) {
+        showToast('⚠️ Deve rimanere almeno un indirizzo per sede.');
+        return;
+      }
+      CAMPUS_TRACKS[campus].splice(idx, 1);
+      renderHomeTracksEditorList(campus);
+    }
+
+    function saveHomeCustomization() {
+      HOME_TEXTS.badge = document.getElementById('custom-home-badge').value.trim() || DEFAULT_HOME_TEXTS.badge;
+      HOME_TEXTS.subtitle = document.getElementById('custom-home-subtitle').value.trim() || DEFAULT_HOME_TEXTS.subtitle;
+      HOME_TEXTS.itcTitle = document.getElementById('custom-itc-title').value.trim() || DEFAULT_HOME_TEXTS.itcTitle;
+      HOME_TEXTS.itcAddress = document.getElementById('custom-itc-address').value.trim() || DEFAULT_HOME_TEXTS.itcAddress;
+      HOME_TEXTS.itasTitle = document.getElementById('custom-itas-title').value.trim() || DEFAULT_HOME_TEXTS.itasTitle;
+      HOME_TEXTS.itasAddress = document.getElementById('custom-itas-address').value.trim() || DEFAULT_HOME_TEXTS.itasAddress;
+      persistHomeTexts();
+      persistCustomTracks();
+      renderHomePage();
+      if (document.getElementById('app-screen').style.display === 'flex') {
+        renderCampusView();
+      }
+      closeHomeCustomizer();
+      showToast('✅ Personalizzazione Home Page salvata!');
+    }
+
+    async function resetHomeCustomization() {
+      HOME_TEXTS = { ...DEFAULT_HOME_TEXTS };
+      persistHomeTexts();
+      CAMPUS_TRACKS = JSON.parse(JSON.stringify(DEFAULT_CAMPUS_TRACKS));
+      persistCustomTracks();
+      await resetCampusPhoto('itc');
+      await resetCampusPhoto('itas');
+      renderHomeTracksEditorList('itc');
+      renderHomeTracksEditorList('itas');
+      renderHomePage();
+      showToast('🔄 Home Page ripristinata ai valori predefiniti.');
+    }
+
+    /* 12. ESPORTAZIONE DIRETTA IN CARTELLA (FILE SYSTEM ACCESS API + FALLBACK ZIP OFFLINE) */
+    function buildExportJsonPayload() {
+      return {
+        school: 'ITAS-ITC Corigliano-Rossano',
+        exportedAt: new Date().toISOString(),
+        homeTexts: HOME_TEXTS,
+        ambientMusic: { ...AMBIENT_MUSIC_NAMES },
+        campusPhotos: {
+          itc: CAMPUS_IMAGE_NAMES.itc || 'ITC.jpg',
+          itas: CAMPUS_IMAGE_NAMES.itas || 'ITAS.jpg'
+        },
+        tracks: CAMPUS_TRACKS,
+        spots
+      };
+    }
+
+    function triggerDownloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function exportMapJson() {
+      const payload = buildExportJsonPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      triggerDownloadBlob(blob, 'mappa-itas-itc-corigliano-rossano.json');
+      showToast('💾 File JSON esportato.');
+    }
+
+    /* Generatore ZIP Offline senza librerie esterne (per browser che non supportano showDirectoryPicker) */
+    function createOfflineZipBlob(filesArray) {
+      const crcTable = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        crcTable[i] = c;
+      }
+      const calcCrc32 = (u8) => {
+        let crc = 0xffffffff;
+        for (let i = 0; i < u8.length; i++) crc = crcTable[(crc ^ u8[i]) & 0xff] ^ (crc >>> 8);
+        return (crc ^ 0xffffffff) >>> 0;
+      };
+
+      const encoder = new TextEncoder();
+      const localChunks = [];
+      const centralChunks = [];
+      let offset = 0;
+
+      for (const item of filesArray) {
+        const nameBytes = encoder.encode(item.name);
+        const dataBytes = item.bytes;
+        const crc = calcCrc32(dataBytes);
+        const size = dataBytes.length;
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        localHeader.set(nameBytes, 30);
+
+        localChunks.push(localHeader, dataBytes);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralChunks.push(centralHeader);
+        offset += localHeader.length + size;
+      }
+
+      const centralDirSize = centralChunks.reduce((acc, c) => acc + c.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, filesArray.length, true);
+      ev.setUint16(10, filesArray.length, true);
+      ev.setUint32(12, centralDirSize, true);
+      ev.setUint32(16, offset, true);
+
+      return new Blob([...localChunks, ...centralChunks, eocd], { type: 'application/zip' });
+    }
+
+    async function exportFullLimPackage() {
+      const payload = buildExportJsonPayload();
+      const jsonText = JSON.stringify(payload, null, 2);
+      const jsonBlob = new Blob([jsonText], { type: 'application/json' });
+
+      let mediaRecords = [];
+      try {
+        const all = await getAllRecordsFromDB();
+        const seenNames = new Set();
+        for (const rec of all) {
+          if (rec && rec.blob && rec.name && !seenNames.has(rec.name)) {
+            seenNames.add(rec.name);
+            mediaRecords.push(rec);
+          }
+        }
+      } catch (e) {}
+
+      if (typeof window.showDirectoryPicker === 'function') {
+        try {
+          const rootDirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+          const packageDirHandle = await rootDirHandle.getDirectoryHandle('Pacchetto_LIM_ITAS_ITC', { create: true });
+
+          showToast('⏳ Salvataggio cartella Pacchetto_LIM_ITAS_ITC in corso...');
+
+          const jsonFileHandle = await packageDirHandle.getFileHandle('mappa-itas-itc-corigliano-rossano.json', { create: true });
+          const jsonWritable = await jsonFileHandle.createWritable();
+          await jsonWritable.write(jsonBlob);
+          await jsonWritable.close();
+
+          for (const rec of mediaRecords) {
+            const mediaHandle = await packageDirHandle.getFileHandle(rec.name, { create: true });
+            const mediaWritable = await mediaHandle.createWritable();
+            await mediaWritable.write(rec.blob);
+            await mediaWritable.close();
+          }
+
+          showToast(`✅ Cartella "Pacchetto_LIM_ITAS_ITC" creata con JSON + ${mediaRecords.length} file multimediali!`);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            showToast('ℹ️ Esportazione in cartella annullata.');
+            return;
+          }
+        }
+      }
+
+      try {
+        showToast('⏳ Creazione archivio cartella Pacchetto_LIM_ITAS_ITC.zip in corso...');
+        const zipEntries = [
+          {
+            name: 'Pacchetto_LIM_ITAS_ITC/mappa-itas-itc-corigliano-rossano.json',
+            bytes: new TextEncoder().encode(jsonText)
+          }
+        ];
+
+        for (const rec of mediaRecords) {
+          const buf = await rec.blob.arrayBuffer();
+          zipEntries.push({
+            name: `Pacchetto_LIM_ITAS_ITC/${rec.name}`,
+            bytes: new Uint8Array(buf)
+          });
+        }
+
+        const zipBlob = createOfflineZipBlob(zipEntries);
+        triggerDownloadBlob(zipBlob, 'Pacchetto_LIM_ITAS_ITC.zip');
+        showToast(`📦 Scaricato "Pacchetto_LIM_ITAS_ITC.zip" (contiene la cartella con JSON + ${mediaRecords.length} file). Estrailo sulla LIM!`);
+      } catch (e) {
+        triggerDownloadBlob(jsonBlob, 'mappa-itas-itc-corigliano-rossano.json');
+        showToast('💾 Esportato JSON.');
+      }
+    }
+
+    function triggerImportJson() {
+      document.getElementById('import-json-input').click();
+    }
+
+    function triggerImportFolder() {
+      const input = document.getElementById('import-folder-input');
+      input.value = '';
+      input.click();
+    }
+
+    function normalizeFileName(name) {
+      return String(name || '').trim().toLowerCase();
+    }
+
+    async function applyImportedJsonData(data, fileMapByName = null) {
+      if (data.homeTexts && typeof data.homeTexts === 'object') {
+        HOME_TEXTS = { ...DEFAULT_HOME_TEXTS, ...data.homeTexts };
+        persistHomeTexts();
+      }
+      if (data.tracks) {
+        CAMPUS_TRACKS = data.tracks;
+        persistCustomTracks();
+      }
+
+      if (fileMapByName && data.ambientMusic) {
+        for (const ctx of ['home', 'itc', 'itas']) {
+          const mp3Name = data.ambientMusic[ctx];
+          if (mp3Name) {
+            const mp3File = fileMapByName.get(normalizeFileName(mp3Name));
+            if (mp3File) {
+              await saveBlobToDB(`ambient_music_${ctx}`, mp3File, mp3File.name, mp3File.type || 'audio/mpeg');
+            }
+          }
+        }
+      }
+
+      let matchedVideos = 0;
+      let matchedLogos = 0;
+
+      if (Array.isArray(data.spots)) {
+        const importedSpots = [];
+        for (const rawSpot of data.spots) {
+          const spot = {
+            ...rawSpot,
+            mediaType: 'MP4',
+            customMedia: rawSpot.customMedia ? { ...rawSpot.customMedia } : {}
+          };
+
+          if (fileMapByName) {
+            const expectedVideoName = spot.customMedia && spot.customMedia.MP4;
+            if (expectedVideoName) {
+              const videoFile = fileMapByName.get(normalizeFileName(expectedVideoName));
+              if (videoFile) {
+                await saveBlobToDB(`${spot.id}_MP4`, videoFile, videoFile.name, videoFile.type);
+                spot.customMedia.MP4 = videoFile.name;
+                matchedVideos++;
+              }
+            }
+
+            const expectedLogoName = spot.customLogoName;
+            if (expectedLogoName) {
+              const logoFile = fileMapByName.get(normalizeFileName(expectedLogoName));
+              if (logoFile) {
+                await saveBlobToDB(`spot_logo_${spot.id}`, logoFile, logoFile.name, logoFile.type);
+                spot.hasCustomLogo = true;
+                spot.customLogoName = logoFile.name;
+                matchedLogos++;
+              } else {
+                spot.hasCustomLogo = false;
+              }
+            } else {
+              const existingLogo = await getBlobFromDB(`spot_logo_${spot.id}`).catch(() => null);
+              spot.hasCustomLogo = Boolean(existingLogo && existingLogo.blob);
+            }
+          } else {
+            const existingLogo = await getBlobFromDB(`spot_logo_${spot.id}`).catch(() => null);
+            spot.hasCustomLogo = Boolean(existingLogo && existingLogo.blob);
+          }
+
+          importedSpots.push(spot);
+        }
+        spots = importedSpots;
+        persistSpots();
+      }
+
+      await hydrateCampusImages();
+      await hydrateAmbientMusic();
+      await hydrateAllCustomIconLogos();
+      renderHomePage();
+      if (document.getElementById('app-screen').style.display === 'flex') {
+        renderCampusView();
+      }
+
+      return { matchedVideos, matchedLogos };
+    }
+
+    function handleImportJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          await applyImportedJsonData(data, null);
+          showToast('📄 File JSON importato! Per caricare anche i file video e i loghi usa "Importa Cartella LIM".');
+        } catch (err) {
+          showToast('⚠️ File JSON non valido.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function handleImportFolder(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      const jsonFiles = files.filter(f => normalizeFileName(f.name).endsWith('.json'));
+      if (jsonFiles.length === 0) {
+        showToast('⚠️ Nessun file .JSON trovato nella cartella selezionata.');
+        return;
+      }
+
+      const targetJsonFile = jsonFiles.find(f => normalizeFileName(f.name).includes('mappa-itas-itc')) || jsonFiles[0];
+
+      const fileMapByName = new Map();
+      for (const f of files) {
+        if (!normalizeFileName(f.name).endsWith('.json')) {
+          fileMapByName.set(normalizeFileName(f.name), f);
+        }
+      }
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          const { matchedVideos, matchedLogos } = await applyImportedJsonData(data, fileMapByName);
+          showToast(`✅ Cartella LIM caricata! Sincronizzati ${matchedVideos} video e ${matchedLogos} loghi/immagini.`);
+        } catch (err) {
+          showToast('⚠️ Errore nella lettura del file JSON nella cartella.');
+        }
+      };
+      reader.readAsText(targetJsonFile);
+    }
+
+    function copySpotAnchorLink() {
+      const input = document.getElementById('detail-anchor-url');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('📋 Link di ancoraggio copiato negli appunti!');
+      } catch (e) {
+        showToast('⚠️ Seleziona e copia manualmente il link.');
+      }
+    }
+
+    function checkUrlHashDeepLink() {
+      const hash = window.location.hash.replace('#', '');
+      if (!hash) return;
+      const params = new URLSearchParams(hash);
+      const sede = params.get('sede');
+      const spotId = params.get('spot');
+      if (sede === 'itc' || sede === 'itas') {
+        startCampusTour(sede, 'ALL');
+      }
+      if (spotId) {
+        const target = spots.find(s => s.id === spotId);
+        if (target) {
+          startCampusTour(target.campus, 'ALL');
+          setTimeout(() => openSpotDetail(target.id), 150);
+        }
+      }
+    }
+
+    /* 13. MODALI AUSILIARI & UTILITY */
+    function openGuideModal() {
+      document.getElementById('guide-modal').classList.add('open');
+    }
+
+    function closeGuideModal() {
+      document.getElementById('guide-modal').classList.remove('open');
+    }
+
+    function openCampusPhotoLightbox(campus) {
+      const img = document.getElementById('lightbox-campus-img');
+      const title = document.getElementById('lightbox-campus-title');
+      const caption = document.getElementById('lightbox-campus-caption');
+      const goBtn = document.getElementById('lightbox-go-map-btn');
+
+      img.dataset.fallbackApplied = '0';
+      img.onerror = () => handleCampusImgError(img, campus);
+      img.src = getCampusPhotoUrl(campus);
+      if (campus === 'itc') {
+        title.textContent = '1ª Sede ITC — Via Nazionale';
+        caption.textContent = 'ITAS-ITC "Corigliano-Rossano" • Plesso ITC (Indirizzi AFM, Sistema Moda, TS, SIA)';
+      } else {
+        title.textContent = '2ª Sede ITAS — Via Ugo Gigli';
+        caption.textContent = 'ITAS-ITC "Corigliano-Rossano" • Plesso ITAS (Indirizzi LES, SSAS, ODO, Ottico)';
+      }
+      goBtn.onclick = () => {
+        closeCampusPhotoLightbox();
+        startCampusTour(campus, 'ALL');
+      };
+      document.getElementById('photo-lightbox-modal').classList.add('open');
+    }
+
+    function closeCampusPhotoLightbox() {
+      document.getElementById('photo-lightbox-modal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(event, modalId) {
+      if (event.target.id === modalId) {
+        if (modalId === 'detail-modal') closeDetailModal();
+        else document.getElementById(modalId).classList.remove('open');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 4800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>

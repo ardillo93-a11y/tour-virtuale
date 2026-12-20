@@ -1,0 +1,271 @@
+{
+  "school": "ITAS-ITC Corigliano-Rossano",
+  "exportedAt": "2026-12-20T17:30:22.552Z",
+  "homeTexts": {
+    "badge": "🏫 TOUR VIRTUALE INTERATTIVO",
+    "subtitle": "Scegli una delle due sedi dell'Istituto o seleziona direttamente l'indirizzo di studio per esplorare la mappa interattiva e guardare i video degli spazi didattici e dei laboratori.",
+    "itcTitle": "Sede ITC — Via Nazionale",
+    "itcAddress": "📍 Via Nazionale — Corigliano-Rossano (CS)",
+    "itasTitle": "Sede ITAS — Via Ugo Gigli",
+    "itasAddress": "📍 Via Ugo Gigli — Corigliano-Rossano (CS)"
+  },
+  "ambientMusic": {
+    "home": "",
+    "itc": "",
+    "itas": ""
+  },
+  "campusPhotos": {
+    "itc": "ITC.jfif",
+    "itas": "ITAS.jfif"
+  },
+  "tracks": {
+    "itc": [
+      {
+        "code": "AFM",
+        "icon": "💼",
+        "label": "AFM — Amministrazione, Finanza e Marketing"
+      },
+      {
+        "code": "MODA",
+        "icon": "👗",
+        "label": "Sistema Moda"
+      },
+      {
+        "code": "TS",
+        "icon": "⚽",
+        "label": "TS — Turismo Sportivo"
+      },
+      {
+        "code": "SIA",
+        "icon": "💻",
+        "label": "SIA — Sistemi Informativi Aziendali"
+      }
+    ],
+    "itas": [
+      {
+        "code": "LES",
+        "icon": "🧠",
+        "label": "LES — Liceo Scienze Umane Opz. Economico Sociale"
+      },
+      {
+        "code": "SSAS",
+        "icon": "🩺",
+        "label": "SSAS — Servizi per la Sanità e l'Assistenza Sociale"
+      },
+      {
+        "code": "ODO",
+        "icon": "🦷",
+        "label": "ODO — Odontotecnico"
+      },
+      {
+        "code": "IND4",
+        "icon": "🎓",
+        "label": "Caffè Letterario"
+      }
+    ]
+  },
+  "spots": [
+    {
+      "id": "itc-hub",
+      "campus": "itc",
+      "track": "ALL",
+      "title": "Ingresso & Hub Accoglienza ITC",
+      "icon": "🏛️",
+      "color": "#0d9488",
+      "x": 50,
+      "y": 18,
+      "mediaType": "MP4",
+      "description": "Sede centrale ITC in Via Nazionale a Corigliano-Rossano. Punto di accoglienza, segreteria didattica e orientamento per gli indirizzi AFM, Sistema Moda, Turismo Sportivo e SIA.",
+      "specs": [
+        "Sede: 1ª Sede ITC — Via Nazionale",
+        "Indirizzi: AFM, Moda, TS, SIA",
+        "Formato: Video Tour HD"
+      ],
+      "link": "",
+      "customMedia": {},
+      "hasCustomLogo": false
+    },
+    {
+      "id": "itc-afm",
+      "campus": "itc",
+      "track": "AFM",
+      "title": "Laboratorio Economia & Impresa (AFM)",
+      "icon": "💼",
+      "color": "#0284c7",
+      "x": 16,
+      "y": 28,
+      "mediaType": "MP4",
+      "description": "Spazio dedicato all'indirizzo Amministrazione, Finanza e Marketing (AFM): simulazione d'impresa, contabilità digitale, diritto ed economia aziendale.",
+      "specs": [
+        "Indirizzo: 1. AFM",
+        "Dotazione: Postazioni gestionali e LIM 75\"",
+        "Competenze: Bilancio, Marketing, Finanza"
+      ],
+      "link": "",
+      "customMedia": {},
+      "hasCustomLogo": false
+    },
+    {
+      "id": "itc-moda",
+      "campus": "itc",
+      "track": "MODA",
+      "title": "Atelier & Laboratorio Sistema Moda",
+      "icon": "👗",
+      "color": "#059669",
+      "x": 78,
+      "y": 31,
+      "mediaType": "MP4",
+      "description": "Laboratorio creativo del settore Sistema Moda: progettazione figurini, modellistica sartoriale, tessuti innovativi e CAD tessile.",
+      "specs": [
+        "Indirizzo: 2. Sistema Moda",
+        "Dotazione: Tavoli da taglio, manichini, CAD",
+        "Progetti: Sfilate e collezioni d'Istituto"
+      ],
+      "link": "",
+      "customMedia": {},
+      "hasCustomLogo": false
+    },
+    {
+      "id": "itc-ts",
+      "campus": "itc",
+      "track": "TS",
+      "title": "Polo Sportivo & Management (TS)",
+      "icon": "⚽",
+      "color": "#059669",
+      "x": 27,
+      "y": 68,
+      "mediaType": "MP4",
+      "description": "Area dedicata all'indirizzo Turismo Sportivo (TS): organizzazione eventi sportivi, management delle società atletiche, marketing territoriale e attività motorie.",
+      "specs": [
+        "Indirizzo: 3. Turismo Sportivo (TS)",
+        "Impianti: Palestra polivalente e campi esterni",
+        "Sbocchi: Management sportivo e turismo"
+      ],
+      "link": "",
+      "customMedia": {},
+      "hasCustomLogo": false
+    },
+    {
+      "id": "itc-sia",
+      "campus": "itc",
+      "track": "SIA",
+      "title": "Laboratorio IOT & Robotica",
+      "icon": "💻",
+      "color": "#4f46e5",
+      "x": 76,
+      "y": 71,
+      "mediaType": "MP4",
+      "description": "Laboratorio ad alte prestazioni dell'indirizzo Sistemi Informativi Aziendali (SIA): Programmazione e Robotica ad alte prestazioni.",
+      "specs": [
+        "Indirizzo: 4. SIA",
+        "Dotazione: 28 PC i7, Server Lab, Fibra",
+        "Linguaggi: Python, SQL, Web & App"
+      ],
+      "link": "https://youtu.be/UMFWsdEXTpE",
+      "customMedia": {},
+      "hasCustomLogo": false
+    },
+    {
+      "id": "itas-hub",
+      "campus": "itas",
+      "track": "ALL",
+      "title": "Ingresso sede ITAS",
+      "icon": "🏫",
+      "color": "#4f46e5",
+      "x": 51,
+      "y": 15,
+      "mediaType": "MP4",
+      "description": "Plesso ITAS situato in Via Ugo Gigli a Corigliano-Rossano. Sede del Liceo Economico Sociale (LES) e degli indirizzi Socio-Sanitario (SSAS), Odontotecnico (ODO) e Ottico.",
+      "specs": [
+        "Sede: 2ª Sede ITAS — Via Ugo Gigli",
+        "Indirizzi: LES, SSAS, ODO, Ottico",
+        "Spazi: Aula Magna multimediale"
+      ],
+      "link": "",
+      "customMedia": {},
+      "hasCustomLogo": false
+    },
+    {
+      "id": "itas-les",
+      "campus": "itas",
+      "track": "ALL",
+      "title": "Caffè Letterario",
+      "icon": "📚",
+      "color": "#7c3aed",
+      "x": 70,
+      "y": 74,
+      "mediaType": "MP4",
+      "description": "Uno spazio accogliente e informale dedicato alla cultura e al confronto: il luogo ideale per immergersi nella lettura, dibattere e scambiare idee davanti a un buon drink.",
+      "specs": [
+        "Indirizzo: 1. LES",
+        "Focus: Scienze Umane, Diritto ed Economia",
+        "Metodologia: Debate e ricerca sociale"
+      ],
+      "link": "https://youtu.be/8uMcI-n4IdU",
+      "customMedia": {},
+      "hasCustomLogo": false,
+      "customLogoName": ""
+    },
+    {
+      "id": "itas-ssas",
+      "campus": "itas",
+      "track": "SSAS",
+      "title": "Laboratorio Socio-Sanitario (SSAS)",
+      "icon": "💼",
+      "color": "#0d9488",
+      "x": 86,
+      "y": 38,
+      "mediaType": "MP4",
+      "description": "Laboratorio dell'indirizzo Servizi per la Sanità e l'Assistenza Sociale (SSAS): metodologie operative, educazione alla salute, inclusione e primo soccorso.",
+      "specs": [
+        "Indirizzo: 2. SSAS",
+        "Dotazione: Simulatori assistenziali e ausili",
+        "PCTO: Enti sanitari e strutture sociali"
+      ],
+      "link": "https://youtu.be/XlEljVk6Tf4",
+      "customMedia": {},
+      "hasCustomLogo": true,
+      "customLogoName": "Gemini_Generated_Image_7cd6e9d7139e3a9f.jpeg"
+    },
+    {
+      "id": "itas-odo",
+      "campus": "itas",
+      "track": "ODO",
+      "title": "Laboratorio Odontotecnico (ODO)",
+      "icon": "🦷",
+      "color": "#0284c7",
+      "x": 27,
+      "y": 66,
+      "mediaType": "MP4",
+      "description": "Laboratorio professionale dell'indirizzo Odontotecnico (ODO): modellazione anatomica, protesi dentali, scanner 3D e tecnologia dei materiali dentari.",
+      "specs": [
+        "Indirizzo: 3. ODO — Odontotecnico",
+        "Dotazione: Banchi aspirati, forni ceramica, CAD 3D",
+        "Abilitazione: Arte ausiliaria sanitaria"
+      ],
+      "link": "https://youtu.be/R3kgisyS_no",
+      "customMedia": {},
+      "hasCustomLogo": true,
+      "customLogoName": "Gemini_Generated_Image_e1584f758b100a24.jpeg"
+    },
+    {
+      "id": "spot-1796315959840",
+      "campus": "itas",
+      "x": 16,
+      "y": 32,
+      "specs": [
+        "Sede: 2ª Sede ITAS — Via Ugo Gigli",
+        "Indirizzo: Spazio Comune"
+      ],
+      "customMedia": {},
+      "hasCustomLogo": false,
+      "title": "Laboratorio WEB RADIO & PODCAST",
+      "track": "ALL",
+      "mediaType": "MP4",
+      "link": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/I2QuS88lf80?si=4j8cE0wSCmico4qQ\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
+      "description": "\"Un ambiente tecnico all’avanguardia progettato per dare vita a ogni progetto media: dalle dirette radio e social ai podcast, fino al doppiaggio cinematografico, al montaggio video e al lavoro redazionale.\"",
+      "icon": "🎥",
+      "color": "#4f46e5"
+    }
+  ]
+}
