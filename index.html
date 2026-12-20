@@ -2552,6 +2552,7 @@
 
     function getCampusPhotoUrl(campus) {
       if (CAMPUS_IMAGE_CACHE[campus]) return CAMPUS_IMAGE_CACHE[campus];
+      if (CAMPUS_IMAGE_NAMES[campus]) return encodeURI(CAMPUS_IMAGE_NAMES[campus]);
       return campus === 'itc' ? 'ITC.jpg' : 'ITAS.jpg';
     }
 
@@ -2585,11 +2586,13 @@
               CUSTOM_LOGO_CACHE[spot.id] = URL.createObjectURL(rec.blob);
               spot.hasCustomLogo = true;
               spot.customLogoName = rec.name || spot.customLogoName;
-            } else {
+            } else if (!CUSTOM_LOGO_CACHE[spot.id]) {
               spot.hasCustomLogo = false;
             }
           } catch (e) {
-            spot.hasCustomLogo = false;
+            if (!CUSTOM_LOGO_CACHE[spot.id]) {
+              spot.hasCustomLogo = false;
+            }
           }
         }
       }
@@ -2840,7 +2843,7 @@
         if (Array.isArray(data.spots) && data.spots.length > 0) {
           spots = data.spots.map(s => {
             const cleaned = { ...s, mediaType: 'MP4' };
-            if (cleaned.customLogoName && !CUSTOM_LOGO_CACHE[cleaned.id]) {
+            if (cleaned.customLogoName) {
               CUSTOM_LOGO_CACHE[cleaned.id] = encodeURI(cleaned.customLogoName);
               cleaned.hasCustomLogo = true;
             }
