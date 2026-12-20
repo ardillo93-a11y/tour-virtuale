@@ -3233,8 +3233,35 @@
       if (!videoId) return null;
       const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
       const originParam = isHttp ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
-      return `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1&enablejsapi=1${originParam}`;
+      return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=0&fs=1&enablejsapi=1${originParam}`;
     }
+
+    /* Gestione schermo intero automatico quando si ruota il telefono in orizzontale */
+    function tryFullscreenActiveVideo() {
+      const detailOpen = document.getElementById('detail-modal')?.classList.contains('open');
+      if (!detailOpen) return;
+      const isLandscape = window.matchMedia('(orientation: landscape)').matches;
+      const targetEl = document.querySelector('#real-media-box iframe.youtube-embed, #real-media-box video');
+      if (!targetEl) return;
+
+      if (isLandscape && !document.fullscreenElement) {
+        if (targetEl.requestFullscreen) {
+          targetEl.requestFullscreen().catch(() => {});
+        } else if (targetEl.webkitRequestFullscreen) {
+          targetEl.webkitRequestFullscreen();
+        }
+      } else if (!isLandscape && document.fullscreenElement) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+    }
+
+    window.addEventListener('orientationchange', () => {
+      setTimeout(tryFullscreenActiveVideo, 250);
+    });
 
     function normalizeExternalUrl(rawUrl) {
       const trimmed = String(rawUrl || '').trim();
@@ -3308,29 +3335,30 @@
         realBox.style.display = 'flex';
         realBox.style.flexDirection = 'column';
         realBox.style.gap = '10px';
-        sourceBadge.textContent = 'YOUTUBE COLLEGATO';
-        sourceBadge.style.background = '#dc2626';
-        statusPill.innerHTML = '▶️ Video dal Canale YouTube della Scuola';
-        document.getElementById('media-stage-label').textContent = `${activeSpot.title} — YouTube`;
+        sourceBadge.textContent = 'VIDEO TOUR';
+        sourceBadge.style.background = 'var(--teal-600)';
+        statusPill.innerHTML = '🎬 Video Aula / Laboratorio';
+        document.getElementById('media-stage-label').textContent = `${activeSpot.title} — Video`;
         realBox.innerHTML = isLocalFile
           ? `
             <div style="position:relative; width:100%; aspect-ratio:16/9; border-radius:10px; overflow:hidden; background:#0f172a; border:1.5px solid #334155;">
               <img src="${thumbUrl}" alt="${escapeHtml(activeSpot.title)}" onerror="this.style.display='none'" style="width:100%; height:100%; object-fit:cover; opacity:0.55; display:block;">
               <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,23,42,0.35), rgba(15,23,42,0.92)); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; text-align:center;">
-                <div style="font-weight:800; color:#ffffff; font-size:1.05rem; margin-bottom:6px;">▶️ Video YouTube Collegato</div>
+                <div style="font-weight:800; color:#ffffff; font-size:1.05rem; margin-bottom:6px;">▶️ Video Aula / Laboratorio</div>
                 <p style="color:#e2e8f0; font-size:0.84rem; line-height:1.45; max-width:440px; margin-bottom:14px;">
                   In modalità locale (<code>file://</code>) YouTube richiede l'apertura diretta; quando pubblichi il sito online partirà qui dentro.
                 </p>
-                <a href="${escapeHtml(cleanHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-teal" style="background:#dc2626; color:#fff; border:none;">
-                  ▶️ Guarda il Video su YouTube
+                <a href="${escapeHtml(cleanHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-teal">
+                  ▶️ Guarda il Video
                 </a>
               </div>
             </div>
           `
           : `
-            <iframe class="youtube-embed" src="${ytEmbedUrl}" title="${escapeHtml(activeSpot.title)}" referrerpolicy="no-referrer-when-downgrade" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            <div style="font-size:0.8rem; color:#cbd5e1; text-align:center;">
-              Problemi di riproduzione? <a href="${escapeHtml(cleanHref)}" target="_blank" rel="noopener noreferrer" style="color:#5eead4; font-weight:800;">Apri direttamente su YouTube</a>.
+            <iframe class="youtube-embed" src="${ytEmbedUrl}" title="${escapeHtml(activeSpot.title)}" referrerpolicy="no-referrer-when-downgrade" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.8rem; color:#cbd5e1;">
+              <span>Suggerimento: ruota il telefono in orizzontale per il video a schermo intero.</span>
+              <a href="${escapeHtml(cleanHref)}" target="_blank" rel="noopener noreferrer" style="color:#5eead4; font-weight:800;">Apri su YouTube ↗</a>
             </div>
           `;
         return;
