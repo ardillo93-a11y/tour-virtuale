@@ -1,6 +1,6 @@
 {
   "school": "ITAS-ITC Corigliano-Rossano",
-  "exportedAt": "2026-12-20T19:20:28.385Z",
+  "exportedAt": "2026-12-21T19:02:55.652Z",
   "homeTexts": {
     "badge": "🏫 TOUR VIRTUALE INTERATTIVO",
     "subtitle": "Scegli una delle due sedi dell'Istituto o seleziona direttamente l'indirizzo di studio per esplorare la mappa interattiva e guardare i video degli spazi didattici e dei laboratori.",
@@ -92,8 +92,8 @@
       "title": "Laboratorio Economia & Impresa (AFM)",
       "icon": "💼",
       "color": "#0284c7",
-      "x": 16,
-      "y": 28,
+      "x": 22,
+      "y": 30,
       "mediaType": "MP4",
       "description": "Spazio dedicato all'indirizzo Amministrazione, Finanza e Marketing (AFM): simulazione d'impresa, contabilità digitale, diritto ed economia aziendale.",
       "specs": [
@@ -113,7 +113,7 @@
       "icon": "👗",
       "color": "#059669",
       "x": 78,
-      "y": 31,
+      "y": 30,
       "mediaType": "MP4",
       "description": "Laboratorio creativo del settore Sistema Moda: progettazione figurini, modellistica sartoriale, tessuti innovativi e CAD tessile.",
       "specs": [
@@ -121,7 +121,7 @@
         "Dotazione: Tavoli da taglio, manichini, CAD",
         "Progetti: Sfilate e collezioni d'Istituto"
       ],
-      "link": "",
+      "link": "https://youtu.be/Rl8tCEEpT3Q",
       "customMedia": {},
       "hasCustomLogo": false
     },
@@ -152,8 +152,8 @@
       "title": "Laboratorio IOT & Robotica",
       "icon": "💻",
       "color": "#4f46e5",
-      "x": 76,
-      "y": 71,
+      "x": 75,
+      "y": 66,
       "mediaType": "MP4",
       "description": "Laboratorio ad alte prestazioni dell'indirizzo Sistemi Informativi Aziendali (SIA): Programmazione e Robotica ad alte prestazioni.",
       "specs": [
@@ -192,8 +192,8 @@
       "title": "Caffè Letterario",
       "icon": "📚",
       "color": "#7c3aed",
-      "x": 70,
-      "y": 74,
+      "x": 76,
+      "y": 70,
       "mediaType": "MP4",
       "description": "Uno spazio accogliente e informale dedicato alla cultura e al confronto: il luogo ideale per immergersi nella lettura, dibattere e scambiare idee davanti a un buon drink.",
       "specs": [
@@ -213,8 +213,8 @@
       "title": "Laboratorio Socio-Sanitario (SSAS)",
       "icon": "💼",
       "color": "#0d9488",
-      "x": 86,
-      "y": 38,
+      "x": 80,
+      "y": 37,
       "mediaType": "MP4",
       "description": "Laboratorio dell'indirizzo Servizi per la Sanità e l'Assistenza Sociale (SSAS): metodologie operative, educazione alla salute, inclusione e primo soccorso.",
       "specs": [
@@ -234,8 +234,8 @@
       "title": "Laboratorio Odontotecnico (ODO)",
       "icon": "🦷",
       "color": "#0284c7",
-      "x": 27,
-      "y": 66,
+      "x": 24,
+      "y": 71,
       "mediaType": "MP4",
       "description": "Laboratorio professionale dell'indirizzo Odontotecnico (ODO): modellazione anatomica, protesi dentali, scanner 3D e tecnologia dei materiali dentari.",
       "specs": [
@@ -251,8 +251,8 @@
     {
       "id": "spot-1796315959840",
       "campus": "itas",
-      "x": 16,
-      "y": 32,
+      "x": 21,
+      "y": 36,
       "specs": [
         "Sede: 2ª Sede ITAS — Via Ugo Gigli",
         "Indirizzo: Spazio Comune"
@@ -266,6 +266,46 @@
       "description": "\"Un ambiente tecnico all’avanguardia progettato per dare vita a ogni progetto media: dalle dirette radio e social ai podcast, fino al doppiaggio cinematografico, al montaggio video e al lavoro redazionale.\"",
       "icon": "🎥",
       "color": "#4f46e5"
+    },
+    {
+      "id": "spot-1797876651290",
+      "campus": "itas",
+      "x": 52,
+      "y": 76,
+      "specs": [
+        "11 Postazioni Desktop con Tavolete Grafiche",
+        "1 Stampante 3D per grandi Formati \"Elego\"",
+        "1 Stamapnte 3D a 7 ugelli per ultra definizione",
+        "1 Scanner 3D Shining 3D",
+        "1 Incisore Laser Creality"
+      ],
+      "customMedia": {},
+      "hasCustomLogo": false,
+      "customLogoName": "",
+      "title": "Laboratorio Progettazione e Stampa 3D",
+      "track": "ALL",
+      "mediaType": "MP4",
+      "link": "https://youtu.be/nClhEx7JoEI",
+      "description": "Il laboratorio avanzato integra tecnologie di fabbricazione digitale e progettazione per trasformare idee in prototipi reali: la stampante 3D di grande formato realizza strutture e componenti voluminosi, mentre quella ad alta definizione cura micro-dettagli e finiture di precisione. L'incisore laser consente lavorazioni e personalizzazioni rapide su diversi materiali, affiancato dallo scanner 3D per acquisire e digitalizzare oggetti esistenti. Le postazioni informatiche con tavolette grafiche completano il flusso di lavoro, permettendo modellazione, scultura digitale e revisione immediata dei progetti.",
+      "icon": "🔬",
+      "color": "#4f46e5"
+    },
+    {
+      "id": "spot-1797879022673",
+      "campus": "itc",
+      "x": 50,
+      "y": 84,
+      "specs": [],
+      "customMedia": {},
+      "hasCustomLogo": false,
+      "customLogoName": "",
+      "title": "Laboratorio Cyber Security",
+      "track": "ALL",
+      "mediaType": "MP4",
+      "link": "",
+      "description": "Il laboratorio di Cyber Security è uno spazio operativo dedicato alla difesa digitale, all'analisi delle minacce e alla simulazione di attacchi in ambienti isolati e controllati. Attraverso reti virtualizzate, strumenti di monitoraggio e test di penetrazione, consente di individuare vulnerabilità, gestire incidenti e rafforzare la resilienza di sistemi e infrastrutture. È un ambiente formativo e sperimentale essenziale per sviluppare competenze pratiche di protezione dei dati e risposta alle crisi informatiche.",
+      "icon": "💻",
+      "color": "#0d9488"
     }
   ]
 }
