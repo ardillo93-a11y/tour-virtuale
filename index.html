@@ -2324,7 +2324,7 @@
     /* Gestione Musiche di Atmosfera MP3 (Home, ITC, ITAS) */
     const AMBIENT_MUSIC_CACHE = { home: null, itc: null, itas: null };
     const AMBIENT_MUSIC_NAMES = { home: '', itc: '', itas: '' };
-    let isAmbientMusicEnabled = false;
+    let isAmbientMusicEnabled = true;
     let currentMusicContext = 'home';
 
     function loadHomeTexts() {
@@ -2365,17 +2365,21 @@
         try {
           const rec = await getBlobFromDB(`ambient_music_${ctx}`);
           if (rec && rec.blob) {
-            if (AMBIENT_MUSIC_CACHE[ctx]) URL.revokeObjectURL(AMBIENT_MUSIC_CACHE[ctx]);
+            if (AMBIENT_MUSIC_CACHE[ctx] && AMBIENT_MUSIC_CACHE[ctx].startsWith('blob:')) {
+              URL.revokeObjectURL(AMBIENT_MUSIC_CACHE[ctx]);
+            }
             AMBIENT_MUSIC_CACHE[ctx] = URL.createObjectURL(rec.blob);
             AMBIENT_MUSIC_NAMES[ctx] = rec.name || `musica_${ctx}.mp3`;
-          } else {
-            if (AMBIENT_MUSIC_CACHE[ctx]) URL.revokeObjectURL(AMBIENT_MUSIC_CACHE[ctx]);
+          } else if (!AMBIENT_MUSIC_CACHE[ctx]) {
+            // Mantiene l'URL remoto caricato dal JSON su GitHub Pages
             AMBIENT_MUSIC_CACHE[ctx] = null;
-            AMBIENT_MUSIC_NAMES[ctx] = '';
+            AMBIENT_MUSIC_NAMES[ctx] = AMBIENT_MUSIC_NAMES[ctx] || '';
           }
         } catch (e) {
-          AMBIENT_MUSIC_CACHE[ctx] = null;
-          AMBIENT_MUSIC_NAMES[ctx] = '';
+          if (!AMBIENT_MUSIC_CACHE[ctx]) {
+            AMBIENT_MUSIC_CACHE[ctx] = null;
+            AMBIENT_MUSIC_NAMES[ctx] = AMBIENT_MUSIC_NAMES[ctx] || '';
+          }
         }
       }
       updateAmbientMusicStatusLabels();
@@ -2486,7 +2490,7 @@
 
     let CAMPUS_TRACKS = JSON.parse(JSON.stringify(DEFAULT_CAMPUS_TRACKS));
     const CAMPUS_IMAGE_CACHE = { itc: null, itas: null };
-    const CAMPUS_IMAGE_NAMES = { itc: 'ITC.jpg', itas: 'ITAS.jpg' };
+    const CAMPUS_IMAGE_NAMES = { itc: 'ITC.jfif', itas: 'ITAS.jfif' };
     const CUSTOM_LOGO_CACHE = {};
 
     function loadCustomTracks() {
@@ -2627,11 +2631,11 @@
         id: 'itc-afm',
         campus: 'itc',
         track: 'AFM',
-        title: 'Laboratorio Economia & Impresa (AFM)',
+        title: 'Simulazione d\'Impresa',
         icon: '💼',
         color: '#0284c7',
-        x: 16,
-        y: 28,
+        x: 22,
+        y: 30,
         mediaType: 'MP4',
         description: 'Spazio dedicato all\'indirizzo Amministrazione, Finanza e Marketing (AFM): simulazione d\'impresa, contabilità digitale, diritto ed economia aziendale.',
         specs: ['Indirizzo: 1. AFM', 'Dotazione: Postazioni gestionali e LIM 75"', 'Competenze: Bilancio, Marketing, Finanza'],
@@ -2643,24 +2647,25 @@
         id: 'itc-moda',
         campus: 'itc',
         track: 'MODA',
-        title: 'Atelier & Laboratorio Sistema Moda',
+        title: 'Moda & Stilistica CAD',
         icon: '👗',
         color: '#059669',
         x: 78,
-        y: 31,
+        y: 28,
         mediaType: 'MP4',
         description: 'Laboratorio creativo del settore Sistema Moda: progettazione figurini, modellistica sartoriale, tessuti innovativi e CAD tessile.',
         specs: ['Indirizzo: 2. Sistema Moda', 'Dotazione: Tavoli da taglio, manichini, CAD', 'Progetti: Sfilate e collezioni d\'Istituto'],
-        link: '',
+        link: 'https://youtu.be/QOFt7HodrZg',
         customMedia: {},
-        hasCustomLogo: false
+        hasCustomLogo: true,
+        customLogoName: 'Moda e Stilistica CAD.jpeg'
       },
       {
         id: 'itc-ts',
         campus: 'itc',
-        track: 'TS',
-        title: 'Polo Sportivo & Management (TS)',
-        icon: '⚽',
+        track: 'ALL',
+        title: 'Microlingue',
+        icon: '🌐',
         color: '#059669',
         x: 27,
         y: 68,
@@ -2675,17 +2680,35 @@
         id: 'itc-sia',
         campus: 'itc',
         track: 'SIA',
-        title: 'Laboratorio IOT & Robotica',
+        title: 'IOT & Robotica',
         icon: '💻',
         color: '#4f46e5',
-        x: 76,
-        y: 71,
+        x: 75,
+        y: 66,
         mediaType: 'MP4',
         description: 'Laboratorio ad alte prestazioni dell\'indirizzo Sistemi Informativi Aziendali (SIA): Programmazione e Robotica ad alte prestazioni.',
         specs: ['Indirizzo: 4. SIA', 'Dotazione: 28 PC i7, Server Lab, Fibra', 'Linguaggi: Python, SQL, Web & App'],
         link: 'https://youtu.be/UMFWsdEXTpE',
         customMedia: {},
-        hasCustomLogo: false
+        hasCustomLogo: true,
+        customLogoName: 'IOT & Robotica.jpeg'
+      },
+      {
+        id: 'spot-1797879022673',
+        campus: 'itc',
+        x: 50,
+        y: 84,
+        specs: [],
+        customMedia: {},
+        hasCustomLogo: true,
+        customLogoName: 'Cyber Security.jpeg',
+        title: 'Cyber Security',
+        track: 'ALL',
+        mediaType: 'MP4',
+        link: 'https://youtu.be/9qUS1IPwHTQ',
+        description: 'Il laboratorio di Cyber Security è uno spazio operativo dedicato alla difesa digitale, all\'analisi delle minacce e alla simulazione di attacchi in ambienti isolati e controllati. Attraverso reti virtualizzate, strumenti di monitoraggio e test di penetrazione, consente di individuare vulnerabilità, gestire incidenti e rafforzare la resilienza di sistemi e infrastrutture. È un ambiente formativo e sperimentale essenziale per sviluppare competenze pratiche di protezione dei dati e risposta alle crisi informatiche.',
+        icon: '💻',
+        color: '#0d9488'
       },
 
       /* --- PUNTI SEDE ITAS (VIA UGO GIGLI) — SOLO VIDEO --- */
@@ -2712,8 +2735,8 @@
         title: 'Caffè Letterario',
         icon: '📚',
         color: '#7c3aed',
-        x: 70,
-        y: 74,
+        x: 76,
+        y: 52,
         mediaType: 'MP4',
         description: 'Uno spazio accogliente e informale dedicato alla cultura e al confronto: il luogo ideale per immergersi nella lettura, dibattere e scambiare idee davanti a un buon drink.',
         specs: ['Indirizzo: 1. LES', 'Focus: Scienze Umane, Diritto ed Economia', 'Metodologia: Debate e ricerca sociale'],
@@ -2726,50 +2749,91 @@
         id: 'itas-ssas',
         campus: 'itas',
         track: 'SSAS',
-        title: 'Laboratorio Socio-Sanitario (SSAS)',
+        title: 'Reparto Socio-Sanitario (SSAS)',
         icon: '💼',
         color: '#0d9488',
-        x: 86,
-        y: 38,
+        x: 80,
+        y: 28,
         mediaType: 'MP4',
         description: 'Laboratorio dell\'indirizzo Servizi per la Sanità e l\'Assistenza Sociale (SSAS): metodologie operative, educazione alla salute, inclusione e primo soccorso.',
         specs: ['Indirizzo: 2. SSAS', 'Dotazione: Simulatori assistenziali e ausili', 'PCTO: Enti sanitari e strutture sociali'],
         link: 'https://youtu.be/XlEljVk6Tf4',
         customMedia: {},
-        hasCustomLogo: false,
+        hasCustomLogo: true,
         customLogoName: 'Gemini_Generated_Image_7cd6e9d7139e3a9f.jpeg'
       },
       {
         id: 'itas-odo',
         campus: 'itas',
         track: 'ODO',
-        title: 'Laboratorio Odontotecnico (ODO)',
+        title: 'Odontotecnico Digitale',
         icon: '🦷',
         color: '#0284c7',
-        x: 27,
-        y: 66,
+        x: 22,
+        y: 53,
         mediaType: 'MP4',
         description: 'Laboratorio professionale dell\'indirizzo Odontotecnico (ODO): modellazione anatomica, protesi dentali, scanner 3D e tecnologia dei materiali dentari.',
         specs: ['Indirizzo: 3. ODO — Odontotecnico', 'Dotazione: Banchi aspirati, forni ceramica, CAD 3D', 'Abilitazione: Arte ausiliaria sanitaria'],
         link: 'https://youtu.be/R3kgisyS_no',
         customMedia: {},
-        hasCustomLogo: false,
+        hasCustomLogo: true,
         customLogoName: 'Gemini_Generated_Image_e1584f758b100a24.jpeg'
       },
       {
         id: 'spot-1796315959840',
         campus: 'itas',
-        x: 16,
-        y: 32,
+        x: 21,
+        y: 27,
         specs: ['Sede: 2ª Sede ITAS — Via Ugo Gigli', 'Indirizzo: Spazio Comune'],
         customMedia: {},
-        hasCustomLogo: false,
-        title: 'Laboratorio WEB RADIO & PODCAST',
+        hasCustomLogo: true,
+        title: 'WEB RADIO & PODCAST',
         track: 'ALL',
         mediaType: 'MP4',
         link: 'https://youtu.be/I2QuS88lf80',
         description: 'Un ambiente tecnico all’avanguardia progettato per dare vita a ogni progetto media: dalle dirette radio e social ai podcast, fino al doppiaggio cinematografico, al montaggio video e al lavoro redazionale.',
         icon: '🎥',
+        color: '#4f46e5',
+        customLogoName: 'Web Radio e Podcast.jpeg'
+      },
+      {
+        id: 'spot-1797876651290',
+        campus: 'itas',
+        x: 33,
+        y: 76,
+        specs: [
+          '11 Postazioni Desktop con Tavolete Grafiche',
+          '1 Stampante 3D per grandi Formati "Elego"',
+          '1 Stamapnte 3D a 7 ugelli per ultra definizione',
+          '1 Scanner 3D Shining 3D',
+          '1 Incisore Laser Creality'
+        ],
+        customMedia: {},
+        hasCustomLogo: false,
+        customLogoName: '',
+        title: 'Progettazione e Stampa 3D',
+        track: 'ALL',
+        mediaType: 'MP4',
+        link: 'https://youtu.be/nClhEx7JoEI',
+        description: 'Il laboratorio avanzato integra tecnologie di fabbricazione digitale e progettazione per trasformare idee in prototipi reali: la stampante 3D di grande formato realizza strutture e componenti voluminosi, mentre quella ad alta definizione cura micro-dettagli e finiture di precisione. L\'incisore laser consente lavorazioni e personalizzazioni rapide su diversi materiali, affiancato dallo scanner 3D per acquisire e digitalizzare oggetti esistenti. Le postazioni informatiche con tavolette grafiche completano il flusso di lavoro, permettendo modellazione, scultura digitale e revisione immediata dei progetti.',
+        icon: '🔬',
+        color: '#4f46e5'
+      },
+      {
+        id: 'spot-1797948434282',
+        campus: 'itas',
+        x: 66,
+        y: 77,
+        specs: [],
+        customMedia: {},
+        hasCustomLogo: true,
+        customLogoName: 'Biotecnologie.jpeg',
+        title: 'Biotecnologie & Medicina',
+        track: 'ALL',
+        mediaType: 'MP4',
+        link: 'https://youtu.be/pStXW35HA58',
+        description: 'Aula avanzata per la Biologia Medica, analisi molecolari e processi di analisi.',
+        icon: '🔬',
         color: '#4f46e5'
       }
     ];
@@ -2809,6 +2873,22 @@
       await hydrateAllCustomIconLogos();
       renderHomePage();
       checkUrlHashDeepLink();
+      if (isAmbientMusicEnabled && AMBIENT_MUSIC_CACHE[currentMusicContext]) {
+        playAmbientForContext(currentMusicContext);
+      }
+      // Sblocco automatico al primo clic/tocco se il browser blocca l'autoplay iniziale
+      const unlockAudioOnFirstInteraction = () => {
+        if (isAmbientMusicEnabled && AMBIENT_MUSIC_CACHE[currentMusicContext]) {
+          const audio = document.getElementById('ambient-audio-player');
+          if (audio && audio.paused) {
+            playAmbientForContext(currentMusicContext);
+          }
+        }
+        window.removeEventListener('click', unlockAudioOnFirstInteraction);
+        window.removeEventListener('touchstart', unlockAudioOnFirstInteraction);
+      };
+      window.addEventListener('click', unlockAudioOnFirstInteraction, { once: true });
+      window.addEventListener('touchstart', unlockAudioOnFirstInteraction, { once: true, passive: true });
     });
 
     /* Lettura automatica di mappa-itas-itc-corigliano-rossano.json quando il sito è online (es. GitHub Pages) */
