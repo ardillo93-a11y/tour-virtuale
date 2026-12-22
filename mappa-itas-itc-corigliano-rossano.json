@@ -1,6 +1,6 @@
 {
   "school": "ITAS-ITC Corigliano-Rossano",
-  "exportedAt": "2026-12-21T19:02:55.652Z",
+  "exportedAt": "2026-12-22T14:30:08.809Z",
   "homeTexts": {
     "badge": "🏫 TOUR VIRTUALE INTERATTIVO",
     "subtitle": "Scegli una delle due sedi dell'Istituto o seleziona direttamente l'indirizzo di studio per esplorare la mappa interattiva e guardare i video degli spazi didattici e dei laboratori.",
@@ -10,7 +10,7 @@
     "itasAddress": "📍 Via Ugo Gigli — Corigliano-Rossano (CS)"
   },
   "ambientMusic": {
-    "home": "",
+    "home": "Summer_Sidewalks.mp3",
     "itc": "",
     "itas": ""
   },
@@ -89,7 +89,7 @@
       "id": "itc-afm",
       "campus": "itc",
       "track": "AFM",
-      "title": "Laboratorio Economia & Impresa (AFM)",
+      "title": "Simulazione d'Impresa",
       "icon": "💼",
       "color": "#0284c7",
       "x": 22,
@@ -109,11 +109,11 @@
       "id": "itc-moda",
       "campus": "itc",
       "track": "MODA",
-      "title": "Atelier & Laboratorio Sistema Moda",
+      "title": "Moda & Stilistica CAD",
       "icon": "👗",
       "color": "#059669",
       "x": 78,
-      "y": 30,
+      "y": 28,
       "mediaType": "MP4",
       "description": "Laboratorio creativo del settore Sistema Moda: progettazione figurini, modellistica sartoriale, tessuti innovativi e CAD tessile.",
       "specs": [
@@ -121,16 +121,17 @@
         "Dotazione: Tavoli da taglio, manichini, CAD",
         "Progetti: Sfilate e collezioni d'Istituto"
       ],
-      "link": "https://youtu.be/Rl8tCEEpT3Q",
+      "link": "https://youtu.be/QOFt7HodrZg",
       "customMedia": {},
-      "hasCustomLogo": false
+      "hasCustomLogo": true,
+      "customLogoName": "Moda e Stilistica CAD.jpeg"
     },
     {
       "id": "itc-ts",
       "campus": "itc",
-      "track": "TS",
-      "title": "Polo Sportivo & Management (TS)",
-      "icon": "⚽",
+      "track": "ALL",
+      "title": "Microlingue",
+      "icon": "🌐",
       "color": "#059669",
       "x": 27,
       "y": 68,
@@ -149,7 +150,7 @@
       "id": "itc-sia",
       "campus": "itc",
       "track": "SIA",
-      "title": "Laboratorio IOT & Robotica",
+      "title": "IOT & Robotica",
       "icon": "💻",
       "color": "#4f46e5",
       "x": 75,
@@ -163,7 +164,8 @@
       ],
       "link": "https://youtu.be/UMFWsdEXTpE",
       "customMedia": {},
-      "hasCustomLogo": false
+      "hasCustomLogo": true,
+      "customLogoName": "IOT & Robotica.jpeg"
     },
     {
       "id": "itas-hub",
@@ -193,7 +195,7 @@
       "icon": "📚",
       "color": "#7c3aed",
       "x": 76,
-      "y": 70,
+      "y": 52,
       "mediaType": "MP4",
       "description": "Uno spazio accogliente e informale dedicato alla cultura e al confronto: il luogo ideale per immergersi nella lettura, dibattere e scambiare idee davanti a un buon drink.",
       "specs": [
@@ -210,11 +212,11 @@
       "id": "itas-ssas",
       "campus": "itas",
       "track": "SSAS",
-      "title": "Laboratorio Socio-Sanitario (SSAS)",
+      "title": "Reparto Socio-Sanitario (SSAS)",
       "icon": "💼",
       "color": "#0d9488",
       "x": 80,
-      "y": 37,
+      "y": 28,
       "mediaType": "MP4",
       "description": "Laboratorio dell'indirizzo Servizi per la Sanità e l'Assistenza Sociale (SSAS): metodologie operative, educazione alla salute, inclusione e primo soccorso.",
       "specs": [
@@ -231,11 +233,11 @@
       "id": "itas-odo",
       "campus": "itas",
       "track": "ODO",
-      "title": "Laboratorio Odontotecnico (ODO)",
+      "title": "Odontotecnico Digitale",
       "icon": "🦷",
       "color": "#0284c7",
-      "x": 24,
-      "y": 71,
+      "x": 22,
+      "y": 53,
       "mediaType": "MP4",
       "description": "Laboratorio professionale dell'indirizzo Odontotecnico (ODO): modellazione anatomica, protesi dentali, scanner 3D e tecnologia dei materiali dentari.",
       "specs": [
@@ -252,25 +254,26 @@
       "id": "spot-1796315959840",
       "campus": "itas",
       "x": 21,
-      "y": 36,
+      "y": 27,
       "specs": [
         "Sede: 2ª Sede ITAS — Via Ugo Gigli",
         "Indirizzo: Spazio Comune"
       ],
       "customMedia": {},
-      "hasCustomLogo": false,
-      "title": "Laboratorio WEB RADIO & PODCAST",
+      "hasCustomLogo": true,
+      "title": "WEB RADIO & PODCAST",
       "track": "ALL",
       "mediaType": "MP4",
-      "link": "<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/I2QuS88lf80?si=4j8cE0wSCmico4qQ\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
+      "link": "https://<iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/I2QuS88lf80?si=4j8cE0wSCmico4qQ\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>",
       "description": "\"Un ambiente tecnico all’avanguardia progettato per dare vita a ogni progetto media: dalle dirette radio e social ai podcast, fino al doppiaggio cinematografico, al montaggio video e al lavoro redazionale.\"",
       "icon": "🎥",
-      "color": "#4f46e5"
+      "color": "#4f46e5",
+      "customLogoName": "Web Radio e Podcast.jpeg"
     },
     {
       "id": "spot-1797876651290",
       "campus": "itas",
-      "x": 52,
+      "x": 33,
       "y": 76,
       "specs": [
         "11 Postazioni Desktop con Tavolete Grafiche",
@@ -282,7 +285,7 @@
       "customMedia": {},
       "hasCustomLogo": false,
       "customLogoName": "",
-      "title": "Laboratorio Progettazione e Stampa 3D",
+      "title": "Progettazione e Stampa 3D",
       "track": "ALL",
       "mediaType": "MP4",
       "link": "https://youtu.be/nClhEx7JoEI",
@@ -297,15 +300,32 @@
       "y": 84,
       "specs": [],
       "customMedia": {},
-      "hasCustomLogo": false,
-      "customLogoName": "",
-      "title": "Laboratorio Cyber Security",
+      "hasCustomLogo": true,
+      "customLogoName": "Cyber Security.jpeg",
+      "title": "Cyber Security",
       "track": "ALL",
       "mediaType": "MP4",
-      "link": "",
+      "link": "https://youtu.be/9qUS1IPwHTQ",
       "description": "Il laboratorio di Cyber Security è uno spazio operativo dedicato alla difesa digitale, all'analisi delle minacce e alla simulazione di attacchi in ambienti isolati e controllati. Attraverso reti virtualizzate, strumenti di monitoraggio e test di penetrazione, consente di individuare vulnerabilità, gestire incidenti e rafforzare la resilienza di sistemi e infrastrutture. È un ambiente formativo e sperimentale essenziale per sviluppare competenze pratiche di protezione dei dati e risposta alle crisi informatiche.",
       "icon": "💻",
       "color": "#0d9488"
+    },
+    {
+      "id": "spot-1797948434282",
+      "campus": "itas",
+      "x": 66,
+      "y": 77,
+      "specs": [],
+      "customMedia": {},
+      "hasCustomLogo": true,
+      "customLogoName": "Biotecnologie.jpeg",
+      "title": "Biotecnologie & Medicina",
+      "track": "ALL",
+      "mediaType": "MP4",
+      "link": "https://youtu.be/pStXW35HA58",
+      "description": "Aula avanzata per la Biologia Medica, analisi molecolari e processi di analisi.",
+      "icon": "🔬",
+      "color": "#4f46e5"
     }
   ]
 }
