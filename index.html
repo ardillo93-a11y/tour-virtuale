@@ -3316,7 +3316,7 @@
       if (!videoId) return null;
       const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
       const originParam = isHttp ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
-      return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=0&fs=1&enablejsapi=1${originParam}`;
+      return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=0&fs=1&cc_load_policy=0&enablejsapi=1${originParam}`;
     }
 
     /* Gestione schermo intero automatico quando si ruota il telefono in orizzontale */
