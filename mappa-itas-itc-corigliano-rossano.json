@@ -1,6 +1,6 @@
 {
   "school": "ITAS-ITC Corigliano-Rossano",
-  "exportedAt": "2026-12-22T14:30:08.809Z",
+  "exportedAt": "2026-12-23T11:43:58.705Z",
   "homeTexts": {
     "badge": "🏫 TOUR VIRTUALE INTERATTIVO",
     "subtitle": "Scegli una delle due sedi dell'Istituto o seleziona direttamente l'indirizzo di studio per esplorare la mappa interattiva e guardare i video degli spazi didattici e dei laboratori.",
@@ -10,7 +10,7 @@
     "itasAddress": "📍 Via Ugo Gigli — Corigliano-Rossano (CS)"
   },
   "ambientMusic": {
-    "home": "Summer_Sidewalks.mp3",
+    "home": "musica-home.mp3",
     "itc": "",
     "itas": ""
   },
@@ -72,8 +72,8 @@
       "title": "Ingresso & Hub Accoglienza ITC",
       "icon": "🏛️",
       "color": "#0d9488",
-      "x": 50,
-      "y": 18,
+      "x": 51,
+      "y": 13,
       "mediaType": "MP4",
       "description": "Sede centrale ITC in Via Nazionale a Corigliano-Rossano. Punto di accoglienza, segreteria didattica e orientamento per gli indirizzi AFM, Sistema Moda, Turismo Sportivo e SIA.",
       "specs": [
@@ -86,34 +86,14 @@
       "hasCustomLogo": false
     },
     {
-      "id": "itc-afm",
-      "campus": "itc",
-      "track": "AFM",
-      "title": "Simulazione d'Impresa",
-      "icon": "💼",
-      "color": "#0284c7",
-      "x": 22,
-      "y": 30,
-      "mediaType": "MP4",
-      "description": "Spazio dedicato all'indirizzo Amministrazione, Finanza e Marketing (AFM): simulazione d'impresa, contabilità digitale, diritto ed economia aziendale.",
-      "specs": [
-        "Indirizzo: 1. AFM",
-        "Dotazione: Postazioni gestionali e LIM 75\"",
-        "Competenze: Bilancio, Marketing, Finanza"
-      ],
-      "link": "",
-      "customMedia": {},
-      "hasCustomLogo": false
-    },
-    {
       "id": "itc-moda",
       "campus": "itc",
       "track": "MODA",
       "title": "Moda & Stilistica CAD",
       "icon": "👗",
       "color": "#059669",
-      "x": 78,
-      "y": 28,
+      "x": 76,
+      "y": 20,
       "mediaType": "MP4",
       "description": "Laboratorio creativo del settore Sistema Moda: progettazione figurini, modellistica sartoriale, tessuti innovativi e CAD tessile.",
       "specs": [
@@ -130,19 +110,19 @@
       "id": "itc-ts",
       "campus": "itc",
       "track": "ALL",
-      "title": "Microlingue",
+      "title": "Intelligenza Artificiale - Microlingua & AI - Turismo Immersivo - Simulazione d'Impresa",
       "icon": "🌐",
       "color": "#059669",
-      "x": 27,
-      "y": 68,
+      "x": 22,
+      "y": 27,
       "mediaType": "MP4",
-      "description": "Area dedicata all'indirizzo Turismo Sportivo (TS): organizzazione eventi sportivi, management delle società atletiche, marketing territoriale e attività motorie.",
+      "description": "Laboratori ad alta dotazione tecnologica legate all'AI",
       "specs": [
         "Indirizzo: 3. Turismo Sportivo (TS)",
         "Impianti: Palestra polivalente e campi esterni",
         "Sbocchi: Management sportivo e turismo"
       ],
-      "link": "",
+      "link": "https://youtu.be/XGiqeSvAZRs",
       "customMedia": {},
       "hasCustomLogo": false
     },
@@ -154,7 +134,7 @@
       "icon": "💻",
       "color": "#4f46e5",
       "x": 75,
-      "y": 66,
+      "y": 73,
       "mediaType": "MP4",
       "description": "Laboratorio ad alte prestazioni dell'indirizzo Sistemi Informativi Aziendali (SIA): Programmazione e Robotica ad alte prestazioni.",
       "specs": [
@@ -194,8 +174,8 @@
       "title": "Caffè Letterario",
       "icon": "📚",
       "color": "#7c3aed",
-      "x": 76,
-      "y": 52,
+      "x": 75,
+      "y": 47,
       "mediaType": "MP4",
       "description": "Uno spazio accogliente e informale dedicato alla cultura e al confronto: il luogo ideale per immergersi nella lettura, dibattere e scambiare idee davanti a un buon drink.",
       "specs": [
@@ -215,8 +195,8 @@
       "title": "Reparto Socio-Sanitario (SSAS)",
       "icon": "💼",
       "color": "#0d9488",
-      "x": 80,
-      "y": 28,
+      "x": 87,
+      "y": 21,
       "mediaType": "MP4",
       "description": "Laboratorio dell'indirizzo Servizi per la Sanità e l'Assistenza Sociale (SSAS): metodologie operative, educazione alla salute, inclusione e primo soccorso.",
       "specs": [
@@ -236,8 +216,8 @@
       "title": "Odontotecnico Digitale",
       "icon": "🦷",
       "color": "#0284c7",
-      "x": 22,
-      "y": 53,
+      "x": 19,
+      "y": 45,
       "mediaType": "MP4",
       "description": "Laboratorio professionale dell'indirizzo Odontotecnico (ODO): modellazione anatomica, protesi dentali, scanner 3D e tecnologia dei materiali dentari.",
       "specs": [
@@ -253,8 +233,8 @@
     {
       "id": "spot-1796315959840",
       "campus": "itas",
-      "x": 21,
-      "y": 27,
+      "x": 15,
+      "y": 20,
       "specs": [
         "Sede: 2ª Sede ITAS — Via Ugo Gigli",
         "Indirizzo: Spazio Comune"
@@ -273,8 +253,8 @@
     {
       "id": "spot-1797876651290",
       "campus": "itas",
-      "x": 33,
-      "y": 76,
+      "x": 24,
+      "y": 73,
       "specs": [
         "11 Postazioni Desktop con Tavolete Grafiche",
         "1 Stampante 3D per grandi Formati \"Elego\"",
@@ -296,8 +276,8 @@
     {
       "id": "spot-1797879022673",
       "campus": "itc",
-      "x": 50,
-      "y": 84,
+      "x": 24,
+      "y": 71,
       "specs": [],
       "customMedia": {},
       "hasCustomLogo": true,
@@ -313,8 +293,8 @@
     {
       "id": "spot-1797948434282",
       "campus": "itas",
-      "x": 66,
-      "y": 77,
+      "x": 68,
+      "y": 75,
       "specs": [],
       "customMedia": {},
       "hasCustomLogo": true,
