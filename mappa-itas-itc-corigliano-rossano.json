@@ -1,6 +1,6 @@
 {
   "school": "ITAS-ITC Corigliano-Rossano",
-  "exportedAt": "2026-12-23T13:06:25.313Z",
+  "exportedAt": "2026-12-23T15:09:57.861Z",
   "homeTexts": {
     "badge": "🏫 TOUR VIRTUALE INTERATTIVO",
     "subtitle": "Scegli una delle due sedi dell'Istituto o seleziona direttamente l'indirizzo di studio per esplorare la mappa interattiva e guardare i video degli spazi didattici e dei laboratori.",
@@ -11,8 +11,8 @@
   },
   "ambientMusic": {
     "home": "musica-home.mp3",
-    "itc": "ITC.mp3",
-    "itas": "ITAS.mp3"
+    "itc": "",
+    "itas": ""
   },
   "campusPhotos": {
     "itc": "ITC.jfif",
@@ -192,7 +192,7 @@
       "id": "itas-ssas",
       "campus": "itas",
       "track": "SSAS",
-      "title": "Reparto Socio-Sanitario (SSAS)",
+      "title": "Laboratorio Socio-Sanitario (SSAS)",
       "icon": "💼",
       "color": "#0d9488",
       "x": 87,
