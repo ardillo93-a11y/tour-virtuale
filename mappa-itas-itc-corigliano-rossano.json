@@ -1,6 +1,6 @@
 {
   "school": "ITAS-ITC Corigliano-Rossano",
-  "exportedAt": "2026-12-23T11:43:58.705Z",
+  "exportedAt": "2026-12-23T12:47:14.532Z",
   "homeTexts": {
     "badge": "🏫 TOUR VIRTUALE INTERATTIVO",
     "subtitle": "Scegli una delle due sedi dell'Istituto o seleziona direttamente l'indirizzo di studio per esplorare la mappa interattiva e guardare i video degli spazi didattici e dei laboratori.",
@@ -11,8 +11,8 @@
   },
   "ambientMusic": {
     "home": "musica-home.mp3",
-    "itc": "",
-    "itas": ""
+    "itc": "ITC.mp3",
+    "itas": "ITAS.mp3"
   },
   "campusPhotos": {
     "itc": "ITC.jfif",
@@ -72,8 +72,8 @@
       "title": "Ingresso & Hub Accoglienza ITC",
       "icon": "🏛️",
       "color": "#0d9488",
-      "x": 51,
-      "y": 13,
+      "x": 50,
+      "y": 12,
       "mediaType": "MP4",
       "description": "Sede centrale ITC in Via Nazionale a Corigliano-Rossano. Punto di accoglienza, segreteria didattica e orientamento per gli indirizzi AFM, Sistema Moda, Turismo Sportivo e SIA.",
       "specs": [
@@ -81,7 +81,7 @@
         "Indirizzi: AFM, Moda, TS, SIA",
         "Formato: Video Tour HD"
       ],
-      "link": "",
+      "link": "https://youtu.be/HlvKsHSihLQ",
       "customMedia": {},
       "hasCustomLogo": false
     },
@@ -163,7 +163,7 @@
         "Indirizzi: LES, SSAS, ODO, Ottico",
         "Spazi: Aula Magna multimediale"
       ],
-      "link": "",
+      "link": "https://youtu.be/28yJUAJHvf4?si=ST1c_obT37Q0lmGp&t=293",
       "customMedia": {},
       "hasCustomLogo": false
     },
